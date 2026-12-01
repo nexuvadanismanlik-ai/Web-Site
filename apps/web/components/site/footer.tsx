@@ -210,6 +210,9 @@ export function Footer({ content }: { content: SiteContent }) {
               It measured nothing — it was a claim printed unconditionally,
               including while the site was down. The tagline is at least true. */}
           <nav aria-label="Yasal" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link href="/rehber" className="hover:text-fg transition-colors">
+              Rehber
+            </Link>
             <Link href="/kvkk" className="hover:text-fg transition-colors">
               KVKK Aydınlatma Metni
             </Link>

@@ -2,6 +2,7 @@ import { getSiteContent } from '../../lib/content';
 import { t } from '../../lib/i18n';
 import { absoluteUrl } from '../../lib/origin';
 import { servicePath } from '../../lib/services';
+import { GUIDES, guidePath } from '../../lib/guides';
 import { BRAND_DEFINITION } from '../../lib/brand-identity';
 import { COMPANY, confirmedAddress, confirmedPhone } from '../../lib/verified-facts';
 
@@ -127,6 +128,8 @@ export async function GET(): Promise<Response> {
   lines.push(`- [Ana sayfa](${link('/')})`);
   lines.push(`- [Hizmetler](${link('/services')})`);
   lines.push(`- [LogiOps](${link('/logiops')})`);
+  lines.push(`- [Rehber](${link('/rehber')})`);
+  for (const guide of GUIDES) lines.push(`  - [${guide.title}](${link(guidePath(guide.slug))})`);
   lines.push(`- [Hakkımızda](${link('/about')})`);
   lines.push(`- [Referanslar](${link('/references')})`);
   lines.push(`- [İletişim](${link('/contact')})`);

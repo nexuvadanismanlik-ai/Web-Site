@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getSiteContent } from '../lib/content';
 import { absoluteUrl } from '../lib/origin';
 import { servicePath } from '../lib/services';
+import { GUIDES, guidePath } from '../lib/guides';
 
 /** Same window as page content (lib/content.ts); a publish revalidates sooner. */
 export const revalidate = 300;
@@ -21,6 +22,7 @@ const FIXED: { path: string; priority: number }[] = [
   { path: '/', priority: 1 },
   { path: '/services', priority: 0.9 },
   { path: '/logiops', priority: 0.9 },
+  { path: '/rehber', priority: 0.8 },
   { path: '/references', priority: 0.7 },
   { path: '/about', priority: 0.7 },
   { path: '/contact', priority: 0.7 },
@@ -38,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = [
     ...FIXED,
     ...content.services.map((service) => ({ path: servicePath(service), priority: 0.8 })),
+    ...GUIDES.map((guide) => ({ path: guidePath(guide.slug), priority: 0.7 })),
   ];
 
   return entries.map((entry) => ({

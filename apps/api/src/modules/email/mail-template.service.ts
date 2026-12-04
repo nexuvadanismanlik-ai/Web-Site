@@ -14,17 +14,17 @@ export const DEFAULT_TEMPLATES = [
     key: 'lead_received',
     name: 'Talebiniz alındı',
     description: 'Siteden talep gönderen kişiye otomatik gider.',
-    subject: 'Talebiniz alındı — {{talep_no}}',
+    subject: 'Başvurunuz alındı – NEXUVA',
     body: [
       'Merhaba {{ad}},',
       '',
-      'Talebiniz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.',
+      'Başvurunuzu aldık. En geç 1 iş günü içinde sizi arayacağız.',
       '',
-      'Talep numaranız: **{{talep_no}}**',
-      'Konu: {{hizmet}}',
+      'Acil durumlar için: 0535 529 57 00 – NEXUVA',
       '',
-      'İyi çalışmalar dileriz.',
-      '{{firma_adi}}',
+      'Arda Sarısaç',
+      'Nexuva Danışmanlık',
+      'nexuva.tr',
     ].join('\n'),
   },
   {
@@ -363,6 +363,13 @@ export function renderEmailHtml(params: {
 function inline(text: string): string {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    // Bare web addresses become links; the company's own domain is written
+    // without a scheme in signatures.
+    .replace(
+      /(https?:\/\/[^\s<]+|\bnexuva\.tr\b)/g,
+      (url: string) =>
+        `<a href="${url.startsWith('http') ? url : `https://${url}`}" style="color:#1f2937;">${url}</a>`,
+    )
     .replace(/\n/g, '<br />');
 }
 

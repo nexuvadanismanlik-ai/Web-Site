@@ -30,6 +30,8 @@ import {
  */
 const MAX_PER_IP = 5;
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const MAX_PER_MINUTE = 3;
+const MINUTE_MS = 60 * 1000;
 
 /**
  * Columns the list view actually renders. Request metadata is retained for
@@ -92,7 +94,14 @@ export class ContactService {
           createdAt: { gte: new Date(Date.now() - WINDOW_MS) },
         },
       });
-      if (recent >= MAX_PER_IP) {
+      const lastMinute = await this.prisma.contactMessage.count({
+        where: {
+          tenantId,
+          ipAddress: meta.ip,
+          createdAt: { gte: new Date(Date.now() - MINUTE_MS) },
+        },
+      });
+      if (recent >= MAX_PER_IP || lastMinute >= MAX_PER_MINUTE) {
         this.logger.warn(`Contact form rate limit hit for ip=${meta.ip} tenant=${tenantId}`);
         throw new HttpException(
           'Too many messages sent from this address. Please try again later.',

@@ -49,8 +49,8 @@ export function applyContentPolicy(content: SiteContent): SiteContent {
 
   return {
     ...content,
-    brand: { ...content.brand, phone: COMPANY.phone, address: ADDRESS, social: SOCIAL },
-    contact: { ...content.contact, phone: COMPANY.phone, address: ADDRESS },
+    brand: { ...content.brand, phone: COMPANY.phone, email: COMPANY.email, address: ADDRESS, social: SOCIAL },
+    contact: { ...content.contact, phone: COMPANY.phone, email: COMPANY.email, address: ADDRESS },
     footer: { ...content.footer, about: DEFINITION },
     hero: { ...content.hero, metrics: [] },
     stats: (content.stats ?? []).filter((s) => !hasClaim(String(s.value)) && !hasClaim(s.label)),

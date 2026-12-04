@@ -9,6 +9,8 @@
  */
 export const COMPANY = {
   phone: '0535 529 5700',
+  /** Public contact mailbox on the company domain. */
+  email: 'info@nexuva.tr',
   /** E.164, for tel: links and structured data. */
   phoneE164: '+905355295700',
   locality: 'Beylikdüzü',
@@ -40,7 +42,7 @@ export function confirmedAddress(_value?: string): string {
 export function publicContact<T extends { phone: string; address: { tr?: string; en?: string } }>(
   contact: T,
 ): T {
-  return { ...contact, phone: COMPANY.phone, address: { tr: COMPANY.address, en: 'Beylikdüzü, Istanbul' } };
+  return { ...contact, phone: COMPANY.phone, email: COMPANY.email, address: { tr: COMPANY.address, en: 'Beylikdüzü, Istanbul' } };
 }
 
 /**

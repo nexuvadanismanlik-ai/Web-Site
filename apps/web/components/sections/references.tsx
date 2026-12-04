@@ -43,7 +43,7 @@ function StripCard({ item }: { item: Indexed }) {
           {item.name}
         </div>
         <div
-          className="truncate text-xs uppercase tracking-wide text-faint"
+          className="truncate text-xs text-faint"
           data-edit={`references.${item.__idx}.category`}
         >
           {t(item.category)}

@@ -20,7 +20,7 @@ export function LogosMarquee({ logos, label }: { logos: LogoItem[]; label: strin
   return (
     <section className="border-y border-overlay/5 py-14">
       <div className="container-x mb-9">
-        <p className="text-center text-xs font-medium uppercase tracking-[0.25em] text-faint">
+        <p className="text-center text-sm font-medium text-faint">
           {label}
         </p>
       </div>

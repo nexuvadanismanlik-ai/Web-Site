@@ -3,8 +3,8 @@ import { photoSrcSet, photoUrl } from '../../lib/imagery';
 
 /**
  * A full-width photograph with one sentence over it, used to break up the
- * page between sections. The picture drifts slightly larger while the pointer
- * is over it; nothing moves on its own.
+ * page between sections. The picture drifts slowly with the scroll where the
+ * browser supports it, and grows a little under the pointer.
  */
 export function ImageBand({
   photo,
@@ -19,14 +19,18 @@ export function ImageBand({
 }) {
   return (
     <section className="group relative isolate overflow-hidden bg-[#0d1420] text-white">
-      <img
-        src={photoUrl(photo, 1600)}
-        srcSet={photoSrcSet(photo)}
-        sizes="100vw"
-        alt={photo.alt}
-        loading="lazy"
-        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-      />
+      {/* The wrapper drifts with the scroll; the photograph inside keeps its
+          own hover zoom, so the two transforms never fight. */}
+      <div className="parallax-frame absolute inset-0 -z-20">
+        <img
+          src={photoUrl(photo, 1600)}
+          srcSet={photoSrcSet(photo)}
+          sizes="100vw"
+          alt={photo.alt}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      </div>
       <div
         aria-hidden="true"
         className={`absolute inset-0 -z-10 ${

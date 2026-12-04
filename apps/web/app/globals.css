@@ -184,7 +184,7 @@
    * the cheapest place on the site to show the brand's own colour.
    */
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em];
+    @apply inline-flex items-center gap-3 text-sm font-medium;
     color: rgb(var(--c-muted));
   }
   .eyebrow::before {
@@ -688,4 +688,46 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wa-float { animation: none; }
+}
+
+/**
+ * Scroll-linked and open/close motion, added after the component layers.
+ *
+ * The parallax uses CSS scroll-driven animation, which runs off the main
+ * thread and costs no JavaScript. Browsers without it, and anyone who has
+ * asked for less motion, get the still photograph.
+ */
+@keyframes parallax-drift {
+  from {
+    transform: translate3d(0, -5%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(0, 5%, 0) scale(1.1);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallax-frame {
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+      will-change: transform;
+    }
+  }
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.group[open] > p {
+    animation: faq-open 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }

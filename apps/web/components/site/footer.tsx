@@ -106,7 +106,7 @@ export function Footer({ content }: { content: SiteContent }) {
               services page does, so adding one in the panel puts it here too. */}
           {services.length > 0 && (
             <div>
-              <h4 className="text-faint text-[0.7rem] font-semibold uppercase tracking-[0.18em]">
+              <h4 className="text-faint text-sm font-medium">
                 Hizmetler
               </h4>
               <ul className="mt-5 space-y-3">
@@ -139,7 +139,7 @@ export function Footer({ content }: { content: SiteContent }) {
             <div key={t(col.title)}>
               <h4
                 data-edit={`footer.columns.${ci}.title`}
-                className="text-faint text-[0.7rem] font-semibold uppercase tracking-[0.18em]"
+                className="text-faint text-sm font-medium"
               >
                 {t(col.title)}
               </h4>
@@ -161,7 +161,7 @@ export function Footer({ content }: { content: SiteContent }) {
 
           {/* Contact */}
           <div>
-            <h4 className="text-faint text-[0.7rem] font-semibold uppercase tracking-[0.18em]">
+            <h4 className="text-faint text-sm font-medium">
               {'İletişim'}
             </h4>
             <ul className="text-muted mt-5 space-y-4 text-sm">

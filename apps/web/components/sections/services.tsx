@@ -49,21 +49,12 @@ export function Services({
                 ) : null}
                 <div className="flex flex-1 flex-col p-7">
                 {!svc.imageUrl && (
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6 flex items-center">
                   <span
                     className="flex h-12 w-12 items-center justify-center rounded-full"
                     style={{ border: '1px solid color-mix(in srgb, var(--gold) 45%, transparent)' }}
                   >
                     <Icon name={svc.icon} className="h-5 w-5 text-brand-dyn" />
-                  </span>
-                  {/* The index, set in the display face. Eight identical cards
-                      become a numbered list, which is what a reader needs to
-                      keep their place in one. */}
-                  <span
-                    aria-hidden
-                    className="font-heading text-sm tabular-nums text-faint"
-                  >
-                    {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
                 )}
@@ -96,8 +87,12 @@ export function Services({
                   href={servicePath(svc)}
                   className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-fg underline-offset-4 hover:underline"
                 >
-                  {t(svc.title)} hakkında detaylı bilgi
-                  <Icon name="arrow-right" className="h-3.5 w-3.5" />
+                  <span aria-hidden>Detaylı bilgi</span>
+                  <span className="sr-only">{t(svc.title)} hakkında detaylı bilgi</span>
+                  <Icon
+                    name="arrow-right"
+                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                  />
                 </Link>
                 {svc.cta?.label?.tr && (
                   <Link

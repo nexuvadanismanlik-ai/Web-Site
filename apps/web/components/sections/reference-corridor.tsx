@@ -193,7 +193,7 @@ export function ReferenceCorridor({ items }: { items: ReferenceItem[] }) {
                 )}
 
                 {category && (
-                  <span className="shrink-0 text-xs uppercase tracking-[0.14em] text-faint">
+                  <span className="shrink-0 text-xs text-faint">
                     {category}
                   </span>
                 )}

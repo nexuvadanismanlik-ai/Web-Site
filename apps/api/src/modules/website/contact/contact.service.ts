@@ -200,10 +200,21 @@ export class ContactService {
     // ── The team ────────────────────────────────────────────────────────────
     // Both go out together: they are independent, and running them one after
     // the other doubled the time the visitor spent waiting.
-    const ack = this.sendTemplate(tenantId, 'lead_received', [dto.email.trim()], values);
+    const ack = this.sendTemplate(tenantId, 'lead_received', [dto.email.trim()], values, {
+      subject: 'Başvurunuz alındı – NEXUVA',
+      fromName: 'Arda Sarısaç | Nexuva',
+      fromEmail: settings.fromEmail,
+      replyTo: settings.replyTo || settings.fromEmail,
+    });
     if (settings.notifyTo.length > 0) {
       await Promise.allSettled([
-        this.sendTemplate(tenantId, 'lead_notify', settings.notifyTo, values),
+        this.sendTemplate(tenantId, 'lead_notify', settings.notifyTo, values, {
+          subject: `Yeni başvuru: ${values.ad} – ${values.firma || values.hizmet}`,
+          fromName: 'NEXUVA',
+          fromEmail: settings.fromEmail,
+          // "Reply" in the mailbox answers the applicant directly.
+          replyTo: dto.email.trim(),
+        }),
         ack,
       ]);
       return;
@@ -223,6 +234,7 @@ export class ContactService {
     key: string,
     to: string[],
     values: Record<string, string>,
+    overrides: { subject?: string; fromName?: string; fromEmail?: string; replyTo?: string } = {},
   ): Promise<void> {
     const stored = await this.templates.findByKey(tenantId, key).catch(() => null);
     if (!stored || !stored.enabled) return;
@@ -249,7 +261,11 @@ export class ContactService {
       tenantId,
       to,
       templateKey: key,
-      subject: fillTemplate(template.subject, values),
+      subject: overrides.subject ?? fillTemplate(template.subject, values),
+      ...(overrides.replyTo ? { replyTo: overrides.replyTo } : {}),
+      ...(overrides.fromName && overrides.fromEmail
+        ? { from: `"${overrides.fromName.replace(/"/g, '')}" <${overrides.fromEmail}>` }
+        : {}),
       html: renderEmailHtml({
         body: fillTemplate(template.body, values),
         brandName: brand.siteName || values['firma_adi'] || 'Nexuva',

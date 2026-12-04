@@ -8,6 +8,8 @@ export interface SendEmailParams {
   html: string;
   text?: string;
   from?: string;
+  /** Overrides the configured Reply-To for this message only. */
+  replyTo?: string;
   /** Recorded on the delivery log, so a failure can be traced to a template. */
   templateKey?: string;
   /** Whose configuration to send with. */
@@ -103,7 +105,7 @@ export class EmailService {
         subject: params.subject,
         html: params.html,
         ...(params.text ? { text: params.text } : {}),
-        ...(settings.replyTo ? { reply_to: settings.replyTo } : {}),
+        ...((params.replyTo ?? settings.replyTo) ? { reply_to: params.replyTo ?? settings.replyTo } : {}),
       }),
       signal: AbortSignal.timeout(20_000),
     });
@@ -128,7 +130,7 @@ export class EmailService {
       body: JSON.stringify({
         personalizations: [{ to: params.to.map((email) => ({ email })) }],
         from: { email: settings.fromEmail, name: settings.fromName },
-        ...(settings.replyTo ? { reply_to: { email: settings.replyTo } } : {}),
+        ...((params.replyTo ?? settings.replyTo) ? { reply_to: { email: (params.replyTo ?? settings.replyTo) as string } } : {}),
         subject: params.subject,
         content: [
           ...(params.text ? [{ type: 'text/plain', value: params.text }] : []),
@@ -171,13 +173,14 @@ export class EmailService {
       greetingTimeout: 20_000,
     });
 
+    const replyTo = params.replyTo || settings.replyTo || undefined;
     await transport.sendMail({
       from: params.from,
       to: params.to.join(', '),
       subject: params.subject,
       html: params.html,
       ...(params.text ? { text: params.text } : {}),
-      ...(settings.replyTo ? { replyTo: settings.replyTo } : {}),
+      ...(replyTo ? { replyTo } : {}),
     });
   }
 

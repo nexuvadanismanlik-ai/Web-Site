@@ -13,8 +13,6 @@ import { LOGIOPS_FAQ } from '../../components/logiops/faq-data';
 import { Reveal, Stagger, StaggerItem } from '../../components/motion';
 import {
   FlowDiagram,
-  GrowthLadder,
-  OperationFileOrbit,
   ScatteredVsFile,
 } from '../../components/logiops/diagrams';
 import { LogiOpsSchema } from '../../components/logiops/schema';
@@ -183,7 +181,7 @@ export default async function LogiOpsPage() {
       {/* ── 01 · Hero ──────────────────────────────────────────────────── */}
       <section
         data-dark-hero
-        className="on-photo relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[#0d1420] pt-36 pb-20 text-white sm:pb-24"
+        className="on-photo relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#0d1420] pt-36 pb-20 text-white sm:pb-24"
       >
         {/* A container port from above: the world this product works in. */}
         <img
@@ -258,6 +256,7 @@ export default async function LogiOpsPage() {
         </div>
       </section>
 
+
       {/* ── Air, sea, road → one file ───────────────────────────────── */}
       <section className="section">
         <div className="container-x">
@@ -268,32 +267,25 @@ export default async function LogiOpsPage() {
               lede="Uçakla, gemiyle ya da tırla giden her yükün bilgisi aynı operasyon dosyasında toplanır; belgeler ve faturalar bu dosyadan üretilir."
             />
           </Reveal>
-          <div className="mt-14">
+          <div className="mt-12">
             <ModesMerge />
           </div>
-          <Reveal delay={0.24}>
-            <div className="mt-20">
-              {logiops.image ? (
-                <div className="overflow-hidden rounded-[var(--r-lg)] border border-overlay/15 bg-card shadow-[var(--shadow-float)]">
-                  <img
-                    src={logiops.image}
-                    alt={logiops.imageAlt ?? 'LogiOps operasyon ekranı'}
-                    className="block h-auto w-full"
-                    width={1600}
-                    height={900}
-                  />
-                </div>
-              ) : (
-                /* No invented screenshot. The brief is explicit: where a real
-                   interface would go and there is none, show the structure
-                   instead. A mocked-up UI would be a picture of software that
-                   does not look like this. */
-                <OperationFileOrbit />
-              )}
-            </div>
-          </Reveal>
+          {logiops.image && (
+            <Reveal delay={0.2}>
+              <div className="mt-16 overflow-hidden rounded-[var(--r-lg)] border border-overlay/15 bg-card shadow-[var(--shadow-float)]">
+                <img
+                  src={logiops.image}
+                  alt={logiops.imageAlt ?? 'LogiOps operasyon ekranı'}
+                  className="block h-auto w-full"
+                  width={1600}
+                  height={900}
+                />
+              </div>
+            </Reveal>
+          )}
         </div>
       </section>
+
 
       {/* ── 02 · Problem ───────────────────────────────────────────────── */}
       <section className="section border-t border-overlay/8">
@@ -308,24 +300,6 @@ export default async function LogiOpsPage() {
           <Reveal delay={0.1}>
             <div className="mt-12 rounded-[var(--r-lg)] border border-overlay/10 bg-card p-6 sm:p-10">
               <ScatteredVsFile />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── 03 · Core concept ──────────────────────────────────────────── */}
-      <section className="section border-t border-overlay/8">
-        <div className="container-x">
-          <Reveal>
-            <Heading
-              eyebrow="Temel fikir"
-              title="Tek dosya."
-              lede="Bilgiyi bir kez oluşturun, operasyonunuz boyunca kullanın. Modüller kaldırılmıyor — AWB’ye, faturaya, dokümana doğrudan erişmeye devam edersiniz. Değişen şey, çalışmanın merkezinin operasyon dosyası olması."
-            />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="mt-12">
-              <OperationFileOrbit />
             </div>
           </Reveal>
         </div>
@@ -357,108 +331,21 @@ export default async function LogiOpsPage() {
         </div>
       </section>
 
-      {/* ── 05–10 · What the file holds ────────────────────────────────── */}
-      <section className="section border-t border-overlay/8">
+      {/* An early, quiet call to action: somebody convinced by the first two
+          screens should not have to reach the bottom to act. */}
+      <section className="pb-4">
         <div className="container-x">
-          <Reveal>
-            <Heading
-              eyebrow="Dosyanın içinde"
-              title="Operasyonun yaşayan merkezi."
-              lede="Operasyon ilerledikçe dosya zenginleşir: belge oluşur, mail düşer, saha talep açar, fatura kesilir, her olay timeline’a yazılır."
-            />
-          </Reveal>
-
-          <Stagger className="mt-12 grid gap-6 sm:grid-cols-2" gap={0.07}>
-            {[
-              {
-                title: 'Mail artık operasyonun dışında değil',
-                body: 'Operasyonla ilgili yazışma, referansıyla birlikte dosyanın içinde kalır. Kimin ne yazdığını bulmak için gelen kutusunda arama yapmazsınız.',
-              },
-              {
-                title: 'Belgeler ayrı sistemlerde yaşamasın',
-                body: 'AWB, BL, CMR, manifest, dekont ve yük görselleri aynı operasyonla ilişkilendirilir.',
-              },
-              {
-                title: 'Muhasebe operasyonun içinde çalışsın',
-                body: 'Operasyon verisi muhasebeye taşınmaz; fatura süreci dosyadaki bilgiyi yeniden kullanır.',
-              },
-              {
-                title: 'Merkez ve saha aynı operasyonu görsün',
-                body: 'Saha ekibi evrak, görsel, talep ve görevleri aynı dosya üzerinden yönetir.',
-              },
-              {
-                title: 'Talepler kayıt altında',
-                body: 'Saha–merkez, merkez–muhasebe arasındaki talepler operasyonla ilişkili olarak izlenir. Amaç, dağınık kanallardaki istekleri görünür kılmak.',
-              },
-              {
-                title: 'Operasyonun geçmişi tek zaman çizelgesinde',
-                body: 'Ne zaman ne olduğu, kim tarafından yapıldığı ve dosyanın nasıl bugüne geldiği kronolojik olarak izlenir.',
-              },
-            ].map((item) => (
-              <StaggerItem key={item.title}>
-                <div className="service-card h-full p-7">
-                  <h3 className="font-heading text-lg text-fg">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{item.body}</p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* ── 11–12 · Data centre and integrations ───────────────────────── */}
-      <section className="section border-t border-overlay/8">
-        <div className="container-x">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
-              <Heading
-                eyebrow="Data Center"
-                title="Dış ticaret veriniz için merkezî bir altyapı."
-                lede="Havayolları, havalimanları, armatörler, limanlar, prefixler ve ülkeler gibi referans verileri merkezî olarak yönetilir; operasyon ve belge oluştururken kullanılır."
-              />
-              <div className="mt-8 flex flex-wrap gap-2">
-                {['Havayolları', 'Havalimanları', 'Armatörler', 'Limanlar', 'Prefixler', 'Ülkeler'].map(
-                  (item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-overlay/12 px-3 py-1.5 text-xs text-muted"
-                    >
-                      {item}
-                    </span>
-                  ),
-                )}
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <Heading
-                eyebrow="Entegrasyon"
-                title="Mevcut sistemlerinizle birlikte çalışır."
-                lede="Kullandığınız muhasebe altyapısıyla entegrasyon kurulabilir. LogiOps bu sistemlerin yerine geçmez; onlarla konuşur."
-              />
-              <div className="mt-8 flex flex-wrap gap-2">
-                {['Logo', 'Uyumsoft'].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full px-4 py-1.5 text-xs font-medium"
-                    style={{
-                      border: '1px solid color-mix(in srgb, var(--gold) 45%, transparent)',
-                      color: 'rgb(var(--c-fg))',
-                    }}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-faint">
-                Diğer entegrasyonlar için ilerleyen sürümlerde genişletme hedefleniyor.
-              </p>
-            </Reveal>
+          <div className="flex flex-col items-start justify-between gap-5 rounded-[var(--r-lg)] border border-overlay/10 bg-card px-6 py-6 sm:flex-row sm:items-center sm:px-8">
+            <p className="font-heading text-lg text-fg">Kendi operasyonunuzda nasıl çalıştığını görün.</p>
+            <Link href="/contact" className="btn-primary shrink-0" data-cta="logiops-demo-mid">
+              Demo Talep Et
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ── 13 · Today ─────────────────────────────────────────────────── */}
+
       <section id="bugun" className="section border-t border-overlay/8">
         <div className="container-x">
           <Reveal>
@@ -479,7 +366,6 @@ export default async function LogiOpsPage() {
               </p>
             </div>
           </Reveal>
-
           <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" gap={0.05}>
             {MVP.map((item) => (
               <StaggerItem key={item.title}>
@@ -495,147 +381,55 @@ export default async function LogiOpsPage() {
               </StaggerItem>
             ))}
           </Stagger>
+
+          <div className="mt-10 grid gap-6 border-t border-overlay/10 pt-8 sm:grid-cols-2">
+            <div>
+              <h3 className="font-heading text-base text-fg">Merkezî referans verisi</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Havayolları, havalimanları, armatörler, limanlar, prefixler ve ülkeler tek yerden yönetilir.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-heading text-base text-fg">Mevcut muhasebe sisteminizle çalışır</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Logo ve Uyumsoft ile entegrasyon kurulabilir; LogiOps onların yerine geçmez, onlarla konuşur.
+              </p>
+            </div>
+          </div>
+          <p className="mt-8 text-sm text-muted">
+            Bugün freight forwarder, lojistik, ithalat ve ihracat firmalarının operasyon, saha ve muhasebe ekipleriyle çalışıyoruz.
+          </p>
         </div>
       </section>
 
-      {/* ── 14–19 · Vision, on a different ground ──────────────────────── */}
+
+      {/* ── Vision: short, marked, on a different ground ───────────────── */}
       <section className="vision-band section">
         <div className="container-x">
           <Reveal>
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/70">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-sm font-medium text-white/70">
                 Uzun vadeli vizyon
               </span>
               <h2 className="display-2 mt-6 text-white">Ve bu sadece başlangıç.</h2>
               <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-white/65 sm:text-lg">
-                Buradan sonrası platformun gelişim yönüdür. Hiçbiri bugün mevcut bir özellik
-                değildir; hedeflenen, planlanan ve altyapısı hazırlanan yönlerdir.
+                Aşağıdakilerin hiçbiri bugün mevcut bir özellik değildir; hedeflenen ve planlanan yönlerdir.
               </p>
             </div>
           </Reveal>
-
-          <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" gap={0.06}>
+          <Stagger className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" gap={0.05}>
             {VISION.map((item) => (
               <StaggerItem key={item.title}>
-                <div className="h-full rounded-[var(--r-lg)] border border-white/10 bg-white/[0.03] p-6">
+                <div className="h-full rounded-[var(--r-lg)] border border-white/10 bg-white/[0.03] p-5">
                   <h3 className="font-heading text-base text-white">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/60">{item.body}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/60">{item.body}</p>
                 </div>
               </StaggerItem>
             ))}
           </Stagger>
-
-          {/* Live data, drawn */}
-          <Reveal delay={0.1}>
-            <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16">
-              <div>
-                <h3 className="font-heading text-xl text-white">Canlı veri akışı</h3>
-                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-white/60">
-                  Bir operasyon dosyasındaki AWB numarası, ilgili taşıyıcıdan gelen bilginin
-                  hangi dosyaya ait olduğunu söyler. İlerleyen sürümlerde bu bilginin doğrudan
-                  o dosyaya düşmesi hedefleniyor.
-                </p>
-                <div className="mt-8 rounded-[var(--r-lg)] border border-white/10 bg-white/[0.02] p-6">
-                  <ol className="space-y-3 text-sm text-white/70">
-                    {[
-                      'Havayolu / taşıyıcı / antrepo',
-                      'API',
-                      'LogiOps',
-                      'İlgili operasyon dosyası',
-                      'Timeline',
-                    ].map((step, index) => (
-                      <li key={step} className="flex items-center gap-3">
-                        <span
-                          aria-hidden
-                          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/20 text-[0.65rem] text-white/50"
-                        >
-                          {index + 1}
-                        </span>
-                        {step}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="font-heading text-xl text-white">Gelişim yönü</h3>
-                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-white/60">
-                  Bir takvim değil, bir yön. Platform bugün freight forwarder operasyonundan
-                  başlıyor; hedef, dış ticaretin farklı taraflarını aynı altyapıda buluşturmak.
-                </p>
-                <div className="mt-8">
-                  <GrowthLadder
-                    onDark
-                    stages={[
-                      { label: 'Freight forwarder operasyonu', today: true },
-                      { label: 'Entegrasyonlar' },
-                      { label: 'Partnerler' },
-                      { label: 'Müşteri portalı' },
-                      { label: 'Gümrük' },
-                      { label: 'Dış ticaret ekosistemi' },
-                    ]}
-                  />
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* AI, last and in its place */}
-          <Reveal delay={0.1}>
-            <div className="mt-16 rounded-[var(--r-lg)] border border-white/10 bg-white/[0.03] p-8 sm:p-10">
-              <h3 className="display-3 text-white">
-                Veriniz büyüdükçe LogiOps daha akıllı hâle gelecek.
-              </h3>
-              <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-white/60">
-                Yapay zekâ önce altyapı ve veri, sonra gelir. Yeterli operasyonel veri
-                biriktiğinde belge oluşturma ve eksik bilgi tespiti gibi alanlarda kullanılması
-                hedefleniyor.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {['Operasyon altyapısı', 'Veri', 'Entegrasyon', 'Operasyon ağı', 'Yapay zekâ'].map(
-                  (step, index) => (
-                    <span key={step} className="flex items-center gap-2">
-                      <span className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/60">
-                        {step}
-                      </span>
-                      {index < 4 && (
-                        <span aria-hidden className="text-white/25">
-                          →
-                        </span>
-                      )}
-                    </span>
-                  ),
-                )}
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* ── 24 · Who it is for ─────────────────────────────────────────── */}
-      <section className="section border-t border-overlay/8">
-        <div className="container-x">
-          <Reveal>
-            <Heading eyebrow="Kimler için" title="Bugün kimlerle çalışıyoruz?" />
-            <ul className="mt-8 flex flex-wrap gap-3">
-              {[
-                'Freight forwarder firmaları',
-                'Lojistik firmaları',
-                'İthalat ve ihracat firmaları',
-                'Operasyon, saha ve muhasebe ekipleri',
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full border border-overlay/12 bg-overlay/[0.03] px-4 py-2 text-sm text-fg"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
 
       {/* ── 20 / 43 · Access ───────────────────────────────────────────── */}
       {/* Placed after the argument and before the close: by here the reader

@@ -1,94 +1,22 @@
-import type { CSSProperties } from 'react';
 import type { ReferenceItem, SectionMeta } from '@nexuva/types';
 import { t } from '../../lib/i18n';
+import { REFERENCE_LOGOS, logoKey } from '../../lib/reference-logos';
+import { Stagger, StaggerItem } from '../motion';
 import { SectionHeading } from './section-heading';
-import { ReferenceCorridor } from './reference-corridor';
-
-type Indexed = ReferenceItem & { __idx: number };
-
-/** The brand's own mark, or its initials until a logo is uploaded. */
-function Mark({ item }: { item: ReferenceItem }) {
-  if (item.logoUrl) {
-    return (
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-overlay/10 bg-white">
-        <img src={item.logoUrl} alt={item.name} loading="lazy" className="h-full w-full object-contain p-1.5" />
-      </span>
-    );
-  }
-
-  const initials = item.name
-    .split(' ')
-    .map((word) => word.charAt(0))
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-
-  return (
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-overlay/10 bg-overlay/5 font-heading text-sm font-bold text-fg transition-all duration-500 group-hover:brand-gradient-bg group-hover:text-white">
-      {initials}
-    </span>
-  );
-}
-
-/** The compact form, for brands carrying only a name and a sector. */
-function StripCard({ item }: { item: Indexed }) {
-  return (
-    <div className="group flex w-72 shrink-0 items-center gap-4 rounded-2xl border border-overlay/10 bg-card px-5 py-4 shadow-card transition-all duration-300 hover:border-overlay/25">
-      <Mark item={item} />
-      <div className="min-w-0">
-        <div
-          className="truncate font-heading text-base font-semibold text-fg"
-          data-edit={`references.${item.__idx}.name`}
-        >
-          {item.name}
-        </div>
-        <div
-          className="truncate text-xs text-faint"
-          data-edit={`references.${item.__idx}.category`}
-        >
-          {t(item.category)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Row({
-  items,
-  reverse = false,
-  duration = '46s',
-}: {
-  items: Indexed[];
-  reverse?: boolean;
-  duration?: string;
-}) {
-  const doubled = [...items, ...items];
-  return (
-    <div className="marquee-mask pause-on-hover overflow-hidden py-2">
-      <div
-        className={`marquee-track ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}
-        style={{ '--marquee-duration': duration } as CSSProperties}
-      >
-        {doubled.map((item, i) => (
-          <StripCard key={`${item.id}-${i}`} item={item} />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /**
- * References, in whichever form the content has earned.
+ * Clients as a logo wall: one even grid of equal tiles.
  *
- * A studio that wants its client list read sets the names large in a column of
- * rules and shows a picture when the reader's attention is already on that
- * line. So every reference now goes through the corridor — the grid of
- * identical cards is what a directory looks like, and it made six real clients
- * read as filler.
+ * A moving strip of cards made six real clients read as filler, and a list of
+ * names with hover pictures asked the reader to hunt for them. A wall puts
+ * every client in view at once, at the same weight, which is how a studio
+ * shows who it works with.
  *
- * The moving strip stays for the case where there is nothing but names and no
- * pictures at all: a corridor of bare rows is a list, and a list is better
- * shown moving than pretending to be editorial.
+ * Each tile shows the client's mark when one exists (uploaded in the panel, or
+ * supplied as a file in `public/references`) and otherwise sets the name as a
+ * wordmark, so a client can be listed the day they are won and the wall never
+ * shows a grey placeholder box. Marks are greyed until hovered, so a row of
+ * mismatched brand colours does not compete with the page.
  */
 export function References({
   meta,
@@ -101,39 +29,54 @@ export function References({
 }) {
   if (references.length === 0) return null;
 
-  const indexed: Indexed[] = references.map((r, i) => ({ ...r, __idx: i }));
-
-  // Nothing but names and no pictures anywhere: the corridor has nothing to
-  // reveal, so the strip is the honest presentation.
-  const hasAnyVisual = references.some((item) => item.imageUrl || item.logoUrl);
-
-  if (!hasAnyVisual) {
-    const mid = Math.ceil(indexed.length / 2);
-    const rowA = indexed.slice(0, mid);
-    const rowB = indexed.slice(mid);
-
-    return (
-      <section id="references" className={`overflow-hidden ${hideHeading ? 'py-8' : 'section'}`}>
-        {!hideHeading && (
-          <div className="container-x">
-            <SectionHeading meta={meta} basePath="referencesMeta" />
-          </div>
-        )}
-        <div className={`flex flex-col gap-4 ${hideHeading ? '' : 'mt-14'}`}>
-          <Row items={rowA} duration="44s" />
-          {rowB.length > 0 && <Row items={rowB} reverse duration="52s" />}
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section id="references" className={hideHeading ? 'py-8' : 'section'}>
       <div className="container-x">
         {!hideHeading && <SectionHeading meta={meta} basePath="referencesMeta" />}
-        <div className={hideHeading ? '' : 'mt-12'}>
-          <ReferenceCorridor items={references} />
-        </div>
+        <Stagger
+          className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 ${hideHeading ? '' : 'mt-12'}`}
+          gap={0.05}
+        >
+          {references.map((item, index) => {
+            const logo = item.logoUrl || REFERENCE_LOGOS[logoKey(item.name)] || '';
+            const category = t(item.category);
+            const href = item.website?.trim();
+            const Tile = href ? 'a' : 'div';
+
+            return (
+              <StaggerItem key={`${item.name}-${index}`}>
+                <Tile
+                  {...(href ? { href, target: '_blank', rel: 'noreferrer noopener' } : {})}
+                  className="group flex h-full min-h-[8.5rem] flex-col items-center justify-center gap-3 rounded-2xl border border-overlay/10 bg-card px-5 py-7 text-center transition duration-300 hover:-translate-y-0.5 hover:border-overlay/25 hover:shadow-card"
+                >
+                  {logo ? (
+                    <img
+                      src={logo}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-12 w-auto max-w-[80%] object-contain opacity-70 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0"
+                    />
+                  ) : (
+                    <span
+                      className="font-heading text-xl font-semibold leading-tight text-fg sm:text-2xl"
+                      data-edit={`references.${index}.name`}
+                    >
+                      {item.name}
+                    </span>
+                  )}
+                  {category && (
+                    <span
+                      className="text-xs text-faint"
+                      data-edit={`references.${index}.category`}
+                    >
+                      {category}
+                    </span>
+                  )}
+                </Tile>
+              </StaggerItem>
+            );
+          })}
+        </Stagger>
       </div>
     </section>
   );

@@ -85,6 +85,13 @@ const config = {
   },
   async redirects() {
     return [
+      // The old Vercel address answers with a permanent redirect to the real domain.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'nexuvatr.vercel.app' }],
+        destination: 'https://nexuva.tr/:path*',
+        permanent: true,
+      },
       // The site used to live under /tr and /en. A static host could only
       // answer those with a meta refresh; this is the real 301.
       { source: '/tr', destination: '/', permanent: true },

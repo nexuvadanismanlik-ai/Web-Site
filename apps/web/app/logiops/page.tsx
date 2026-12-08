@@ -42,10 +42,10 @@ import { LOGIOPS_SIGNUP_URL, siteLinks } from '../../lib/links';
  * panel — see the `logiops` section.
  */
 
-const TITLE = 'LogiOps by Nexuva | Dış Ticaret ve Lojistik Operasyon Yönetim Platformu';
+const TITLE = 'LogiOps by Nexuva | Lojistik Operasyon Yazılımı (SaaS)';
 const DESCRIPTION =
-  'LogiOps; operasyon, AWB, BL, CMR, doküman, mail, saha ve finans süreçlerini tek ' +
-  'operasyon dosyasında birleştiren dış ticaret operasyon platformudur.';
+  'LogiOps, Nexuva’nın geliştirdiği lojistik ve dış ticaret SaaS platformudur. Operasyon, AWB, ' +
+  'BL, CMR, doküman, mail, saha ve finans süreçlerini tek operasyon dosyasında birleştirir.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

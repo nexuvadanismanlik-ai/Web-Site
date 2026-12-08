@@ -44,7 +44,9 @@ export function SiteSchema({ content, origin }: { content: SiteContent; origin: 
         alternateName: ['Nexuva', 'Nexuva Danışmanlık', 'Nexuva Danışmanlık Beylikdüzü İstanbul', 'Nexuva LogiOps'],
         url: home,
         ...(description ? { description } : {}),
-        ...(brand?.logoUrl ? { logo: brand.logoUrl, image: brand.logoUrl } : {}),
+        logo: brand?.logoUrl || absoluteUrl('/logo.png'),
+        image: brand?.logoUrl || absoluteUrl('/logo.png'),
+        brand: { '@type': 'Brand', name: 'LogiOps', url: absoluteUrl('/logiops') },
         ...(sameAs.length > 0 ? { sameAs } : {}),
         ...(phone
           ? {

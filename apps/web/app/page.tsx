@@ -18,21 +18,32 @@ import { Testimonials } from '../components/sections/testimonials';
 import { Process } from '../components/sections/process';
 import { Contact } from '../components/sections/contact';
 import { ImageBand } from '../components/sections/image-band';
+import { LogiOpsBand } from '../components/sections/logiops-band';
 import { PHOTOS } from '../lib/imagery';
 
 /**
- * The home page's own metadata. Title and description stay in the panel's SEO
- * screen; the canonical is the deployment's origin.
+ * What the home page says in search results.
+ *
+ * Set here rather than read from the panel: the panel still held the old
+ * "Google Ads ve SEO Ajansı" title, which is what Google showed. Nexuva is a
+ * software company with a product (LogiOps) and a marketing practice, in that
+ * order of weight, and the title says so.
  */
+const HOME_TITLE = 'Nexuva | LogiOps Lojistik SaaS ve Dijital Pazarlama';
+const HOME_DESCRIPTION =
+  'Nexuva, lojistik ve dış ticaret operasyonları için LogiOps SaaS platformunu geliştirir; ' +
+  'dijital pazarlama, web sitesi ve otomasyon çözümleri sunar.';
+
+/** The home page's own metadata; the canonical is the deployment's origin. */
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const seo = content.seo;
   return pageMetadata({
     path: '/',
     absoluteTitle: true,
-    title: seo?.title?.trim() || `${content.brand.siteName} — ${t(content.brand.tagline)}`,
-    description: seo?.description?.trim() || t(content.hero.subtitle),
-    socialTitle: seo?.ogTitle?.trim() || undefined,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    socialTitle: HOME_TITLE,
     image: seo?.ogImage?.trim() || undefined,
   });
 }
@@ -52,6 +63,7 @@ export default async function HomePage() {
         <CapabilityStrip items={content.services.map((s) => t(s.title))} />
       )}
       <Services meta={content.servicesMeta} services={content.services} />
+      <LogiOpsBand />
       <ImageBand
         photo={PHOTOS.office}
         title="Danışmanlık, yazılım ve pazarlama tek çatı altında."

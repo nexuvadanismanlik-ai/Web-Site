@@ -224,26 +224,21 @@ export default async function LogiOpsPage() {
             </Reveal>
             <Reveal delay={0.18}>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="#bugun"
-                  className="btn-primary"
-                  data-cta="logiops-explore"
-                  data-edit="logiops.primaryCta.label"
-                >
-                  {t(logiops.primaryCta?.label) || 'LogiOps’u Keşfedin'}
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
                 <a
                   href={LOGIOPS_SIGNUP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost"
-                  data-cta="logiops-demo"
-                  data-edit="logiops.secondaryCta.label"
+                  className="btn-primary"
+                  data-cta="logiops-talk"
+                  data-edit="logiops.primaryCta.label"
                 >
-                  {t(logiops.secondaryCta?.label) || 'Demo Talep Et'}
-                  <ArrowUpRight className="h-4 w-4 opacity-60" />
+                  {t(logiops.primaryCta?.label) || 'LogiOps’u Konuşalım'}
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
+                <Link href="#bugun" className="btn-ghost" data-cta="logiops-explore">
+                  Bugün neler hazır?
+                  <ArrowUpRight className="h-4 w-4 opacity-60" />
+                </Link>
                 {/* The sign-in, for somebody who came here to get to work
                     rather than to be persuaded. Third in the row and quieter
                     than the other two: most people arriving on this page are

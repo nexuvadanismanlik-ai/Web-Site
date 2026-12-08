@@ -39,6 +39,21 @@ const DEFAULT_LABELS: Record<keyof LinksContent, { label: string; description: s
   },
 };
 
+/**
+ * Where LogiOps lives. The product has its own site, so these three addresses
+ * are fixed here and win over whatever the panel holds: the panel's stored
+ * addresses predate the move (one still points at the old host, another at an
+ * application page on this site that no longer exists). Labels and the on/off
+ * switch still come from the panel.
+ */
+export const LOGIOPS_LOGIN_URL = 'https://logiops.nexuva.tr/login';
+export const LOGIOPS_SIGNUP_URL = 'https://logiops.nexuva.tr/musterimiz-olun';
+
+const FIXED_URLS: Partial<Record<keyof LinksContent, string>> = {
+  logiopsLogin: LOGIOPS_LOGIN_URL,
+  logiopsRegister: LOGIOPS_SIGNUP_URL,
+};
+
 /** True when following this takes the visitor off this site. */
 export function isExternal(url: string): boolean {
   return /^https?:\/\//i.test(url);
@@ -56,7 +71,7 @@ export function resolveLink(
   key: keyof LinksContent,
 ): ResolvedLink | null {
   const target: Partial<LinkTarget> | undefined = links?.[key];
-  const href = (target?.url ?? '').trim();
+  const href = (FIXED_URLS[key] ?? target?.url ?? '').trim();
   // `enabled` defaults to true when the field has never been written: a
   // destination that was seeded with an address and no flag should work.
   if (!href || target?.enabled === false) return null;
@@ -73,7 +88,7 @@ export function resolveLink(
   // Honour the panel's choice, but never open an internal page in a new tab by
   // accident — a second tab of the same site is a navigation bug, not a
   // preference.
-  const newTab = external && target?.newTab !== false;
+  const newTab = external && (FIXED_URLS[key] ? true : target?.newTab !== false);
 
   return {
     href,

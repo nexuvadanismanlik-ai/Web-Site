@@ -85,6 +85,12 @@ const config = {
   },
   async redirects() {
     return [
+      // The LogiOps application moved to the product's own site.
+      {
+        source: '/logiops/basvuru',
+        destination: 'https://logiops.nexuva.tr/musterimiz-olun',
+        permanent: false,
+      },
       // The old Vercel address answers with a permanent redirect to the real domain.
       {
         source: '/:path*',

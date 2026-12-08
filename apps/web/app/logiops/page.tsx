@@ -17,7 +17,7 @@ import {
 } from '../../components/logiops/diagrams';
 import { LogiOpsSchema } from '../../components/logiops/schema';
 import { LogiOpsAccess, LogiOpsAccessInline } from '../../components/logiops/access';
-import { siteLinks } from '../../lib/links';
+import { LOGIOPS_SIGNUP_URL, siteLinks } from '../../lib/links';
 
 /**
  * LogiOps — the product page.
@@ -233,15 +233,17 @@ export default async function LogiOpsPage() {
                   {t(logiops.primaryCta?.label) || 'LogiOps’u Keşfedin'}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  href={logiops.secondaryCta?.href || '/contact'}
+                <a
+                  href={LOGIOPS_SIGNUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-ghost"
                   data-cta="logiops-demo"
                   data-edit="logiops.secondaryCta.label"
                 >
                   {t(logiops.secondaryCta?.label) || 'Demo Talep Et'}
                   <ArrowUpRight className="h-4 w-4 opacity-60" />
-                </Link>
+                </a>
                 {/* The sign-in, for somebody who came here to get to work
                     rather than to be persuaded. Third in the row and quieter
                     than the other two: most people arriving on this page are
@@ -337,10 +339,16 @@ export default async function LogiOpsPage() {
         <div className="container-x">
           <div className="flex flex-col items-start justify-between gap-5 rounded-[var(--r-lg)] border border-overlay/10 bg-card px-6 py-6 sm:flex-row sm:items-center sm:px-8">
             <p className="font-heading text-lg text-fg">Kendi operasyonunuzda nasıl çalıştığını görün.</p>
-            <Link href="/contact" className="btn-primary shrink-0" data-cta="logiops-demo-mid">
+            <a
+              href={LOGIOPS_SIGNUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary shrink-0"
+              data-cta="logiops-demo-mid"
+            >
               Demo Talep Et
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -462,14 +470,16 @@ export default async function LogiOpsPage() {
                   'LogiOps, dış ticaret operasyonlarını bugünden dijitalleştirirken geleceğin daha bağlantılı dış ticaret altyapısına doğru gelişmek üzere tasarlanıyor.'}
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  href="/contact"
+                <a
+                  href={LOGIOPS_SIGNUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-cta="logiops-demo-final"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-ink-950 shadow-[var(--shadow-float)] transition-transform duration-[--t-fast] hover:-translate-y-0.5"
                 >
                   Demo Talep Et
                   <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                </a>
                 <Link
                   href="#bugun"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-8 py-4 text-sm font-semibold text-white transition-colors hover:border-white/40"

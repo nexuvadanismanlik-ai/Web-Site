@@ -21,17 +21,17 @@ const ITEMS = [
   },
   {
     name: 'Ravena',
-    text: 'Randevu temelli işletmeler için platform; ilk alanı diş klinikleri.',
+    text: 'Sektöre özel web siteleri üreten, yöneten ve otomatik e-posta gönderen platform.',
     href: '/#urunler',
   },
   {
-    name: 'Dijital çözümler',
-    text: 'Web sitesi, dijital pazarlama ve reklam yönetimi.',
+    name: 'Yazılım ve otomasyon',
+    text: 'İş süreçleri için yazılım çözümleri ve yapay zekâ destekli otomasyon.',
     href: '/services',
   },
   {
-    name: 'Danışmanlık ve otomasyon',
-    text: 'İş geliştirme, dijital dönüşüm ve yapay zekâ ile süreç otomasyonu.',
+    name: 'Danışmanlık',
+    text: 'İş geliştirme ve dijital dönüşüm danışmanlığı.',
     href: '/services',
   },
 ] as const;

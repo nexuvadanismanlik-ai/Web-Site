@@ -56,7 +56,7 @@ export function Products() {
             <article className="card-surface grid h-full gap-8 rounded-[var(--r-xl)] p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:p-14">
               <div>
                 <div className="flex items-center gap-3">
-                  <p className="text-sm font-medium text-muted">Randevu temelli işletmeler</p>
+                  <p className="text-sm font-medium text-muted">Sektöre özel web siteleri</p>
                   <span className="rounded-full border border-[color:var(--gold)]/50 px-3 py-1 text-xs text-fg">
                     Geliştiriliyor
                   </span>
@@ -65,9 +65,9 @@ export function Products() {
               </div>
               <div>
                 <p className="text-base leading-relaxed text-muted">
-                  Randevu esasına göre çalışan işletmeler için geliştirdiğimiz platform. İlk kullanım alanı diş
-                  klinikleri; ileride farklı randevu temelli işletmelere açılması hedefleniyor. Ravena henüz genel
-                  kullanıma açık değil.
+                  Belirli sektörlerdeki işletmeler için web sitesi üreten, bu siteleri yöneten ve otomatik
+                  e-postalar gönderen platform. Web sitesi hizmetimizi tek tek yapılan işler yerine Ravena
+                  projesi olarak sunuyoruz; SEO da platformun içinde yürütülür.
                 </p>
                 <Link
                   href="/contact"

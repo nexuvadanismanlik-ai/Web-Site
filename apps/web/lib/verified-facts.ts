@@ -52,6 +52,9 @@ export function publicContact<T extends { phone: string; address: { tr?: string;
  */
 export const LINKEDIN_URL = encodeURI('https://www.linkedin.com/in/nexuvadanışmanlık/');
 
+/** Arda Sarısaç's own LinkedIn profile, supplied by the owner on 11.12.2026. */
+export const FOUNDER_LINKEDIN_URL = encodeURI('https://www.linkedin.com/in/arda-sarısaç-30976232b');
+
 export const SOCIAL: { label: string; icon: string; href: string }[] = [
   { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/nexuva.tr/' },
   { label: 'WhatsApp', icon: 'whatsapp', href: whatsappHref() },

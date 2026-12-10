@@ -19,7 +19,7 @@ export function Statement() {
           </h2>
           <ScrollWords
             className="font-heading text-[1.75rem] leading-[1.25] text-fg sm:text-4xl md:text-5xl md:leading-[1.2]"
-            text="Nexuva; lojistik ve dış ticaret için LogiOps SaaS platformunu geliştiren, işletmelere web sitesi, dijital pazarlama ve yapay zekâ destekli otomasyon çözümleri sunan bir teknoloji ve iş çözümleri şirketidir."
+            text="Nexuva; lojistik ve dış ticaret için LogiOps’u, sektöre özel web siteleri için Ravena’yı geliştiren; yazılım, otomasyon ve dijital dönüşüm çözümleri sunan bir teknoloji ve iş çözümleri şirketidir."
           />
           <Reveal delay={0.1}>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium">

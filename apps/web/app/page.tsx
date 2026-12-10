@@ -41,8 +41,8 @@ const HOME_DESCRIPTION =
  * this is the company as it is described everywhere else on the site.
  */
 const HERO_SUBTITLE =
-  'LogiOps SaaS platformunu geliştiriyor; web sitesi, dijital pazarlama ve yapay zekâ destekli ' +
-  'otomasyon çözümleriyle işletmelerin süreçlerini daha verimli hâle getiriyoruz.';
+  'LogiOps ve Ravena platformlarını geliştiriyoruz; yazılım, otomasyon ve dijital dönüşüm ' +
+  'danışmanlığıyla işletmelerin süreçlerini daha verimli hâle getiriyoruz.';
 
 /** The home page's own metadata; the canonical is the deployment's origin. */
 export async function generateMetadata(): Promise<Metadata> {

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { pageMetadata, serializeJsonLd } from '../../lib/seo';
 import { absoluteUrl } from '../../lib/origin';
-import { LINKEDIN_URL } from '../../lib/verified-facts';
+import { FOUNDER_LINKEDIN_URL as LINKEDIN_URL } from '../../lib/verified-facts';
 import { PageHero } from '../../components/sections/page-hero';
 import { Reveal, Stagger, StaggerItem } from '../../components/motion';
 import { Cta } from '../../components/sections/cta';
@@ -34,7 +34,7 @@ const AREAS = [
   { title: 'SaaS ve ERP çözümleri', text: 'İş süreçlerini tek platformda toplayan yazılımlar.' },
   { title: 'Lojistik ve dış ticaret teknolojisi', text: 'Operasyon, belge ve finans süreçlerini birleştiren LogiOps.' },
   { title: 'Dijital dönüşüm', text: 'Dağınık çalışan işletmelerin süreçlerini dijitale taşımak.' },
-  { title: 'Dijital pazarlama ve otomasyon', text: 'Web sitesi, reklam yönetimi ve yapay zekâ destekli süreç otomasyonu.' },
+  { title: 'Web platformu ve otomasyon', text: 'Sektöre özel web siteleri, otomatik e-postalar ve yapay zekâ destekli süreç otomasyonu: Ravena.' },
 ] as const;
 
 export default async function FounderPage() {
@@ -52,7 +52,7 @@ export default async function FounderPage() {
     url,
     email,
     worksFor: { '@id': `${home}#organization` },
-    knowsAbout: ['SaaS', 'ERP', 'Lojistik teknolojisi', 'Dijital dönüşüm', 'Dijital pazarlama', 'İş süreçleri otomasyonu'],
+    knowsAbout: ['SaaS', 'ERP', 'Lojistik teknolojisi', 'Dijital dönüşüm', 'Web platformları', 'İş süreçleri otomasyonu'],
     ...(LINKEDIN_URL ? { sameAs: [LINKEDIN_URL] } : {}),
   };
 
@@ -157,10 +157,12 @@ export default async function FounderPage() {
               <Reveal delay={0.15}>
                 <p>
                   Nexuva çatısı altında{' '}
-                  <Link href="/services" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">
-                    dijital pazarlama, web sitesi geliştirme ve yapay zekâ destekli süreç otomasyonu
+                  <Link href="/#urunler" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">
+                    Ravena
                   </Link>{' '}
-                  hizmetleri de yürütülür. Ortak yaklaşım aynıdır: dağınık çalışan bir işi, ölçülebilir ve
+                  platformu da geliştirilir: belirli sektörler için web siteleri üretir ve yönetir, otomatik
+                  e-postalar gönderir. Yapay zekâ destekli süreç otomasyonu ve dijital dönüşüm danışmanlığı da
+                  çalışma alanlarındandır. Ortak yaklaşım aynıdır: dağınık çalışan bir işi, ölçülebilir ve
                   yönetilebilir bir sürece çevirmek.
                 </p>
               </Reveal>
@@ -193,7 +195,7 @@ export default async function FounderPage() {
                   <Link href="/#urunler" className="font-medium text-fg underline decoration-[color:var(--gold)] underline-offset-4">
                     Ravena
                   </Link>{' '}
-                  — randevu temelli işletmeler için geliştirilen platform; ilk alan diş klinikleri.
+                  — belirli sektörler için web siteleri üreten, yöneten ve otomatik e-posta gönderen platform.
                 </li>
               </ul>
             </Reveal>

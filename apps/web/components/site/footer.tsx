@@ -202,6 +202,16 @@ export function Footer({ content }: { content: SiteContent }) {
           </div>
         </div>
 
+        {/* The company's name, set large and fading out — the last thing on
+            the page. Decorative: the name is already in the logo and the
+            copyright line, so it is hidden from assistive technology. */}
+        <p
+          aria-hidden
+          className="footer-wordmark mt-16 text-center font-heading leading-[0.8] tracking-tight text-[clamp(4.5rem,19vw,17rem)]"
+        >
+          NEXUVA
+        </p>
+
         <div className="border-overlay/10 text-faint mt-14 flex flex-col items-center justify-between gap-4 border-t pt-8 text-sm sm:flex-row">
           <p>
             © {year} {brand.siteName}. {t(footer.copyright)}
@@ -210,6 +220,9 @@ export function Footer({ content }: { content: SiteContent }) {
               It measured nothing — it was a claim printed unconditionally,
               including while the site was down. The tagline is at least true. */}
           <nav aria-label="Yasal" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link href="/arda-sarisac" className="hover:text-fg transition-colors">
+              Kurucu
+            </Link>
             <Link href="/rehber" className="hover:text-fg transition-colors">
               Rehber
             </Link>

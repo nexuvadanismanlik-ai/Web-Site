@@ -731,3 +731,38 @@
     animation: faq-open 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
+
+/* ============================================================
+   LogiOps operation-file drawing: rows rise in once, the timeline
+   rule draws down. Transform and opacity only. Not for reduced motion.
+   ============================================================ */
+@keyframes opfile-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes opfile-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.opfile-row {
+  animation: opfile-in 0.7s var(--ease-out) both;
+}
+.opfile-line {
+  animation: opfile-draw 1.2s var(--ease-out) 0.4s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .opfile-row,
+  .opfile-line {
+    animation: none;
+  }
+}
+
+/* The closing wordmark in the footer. Decorative, so it is drawn as a
+   gradient fill rather than text a reader or a crawler has to wade through. */
+.footer-wordmark {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 55%, transparent) 0%, transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}

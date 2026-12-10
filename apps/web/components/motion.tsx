@@ -43,16 +43,21 @@ interface RevealProps {
   delay?: number;
   y?: number;
   once?: boolean;
+  /** Resolve from a soft blur as well as rising. For headings only: a filter
+   *  is repainted every frame, so it is not worth spending on body text. */
+  blur?: boolean;
 }
 
 /** Fade + rise in as the element scrolls into view. */
-export function Reveal({ children, className, delay = 0, y = 28, once = true }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 28, once = true, blur = false }: RevealProps) {
   const distance = useMotionDistance(y);
+  const reduced = useReducedMotionSafe();
+  const useBlur = blur && !reduced;
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: distance }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: distance, ...(useBlur ? { filter: 'blur(10px)' } : {}) }}
+      whileInView={{ opacity: 1, y: 0, ...(useBlur ? { filter: 'blur(0px)' } : {}) }}
       viewport={{ once, margin: '-80px' }}
       transition={{ duration: distance === 0 ? 0.2 : 0.7, ease: EASE, delay }}
     >

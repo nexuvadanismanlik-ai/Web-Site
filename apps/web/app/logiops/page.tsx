@@ -15,6 +15,7 @@ import {
   FlowDiagram,
   ScatteredVsFile,
 } from '../../components/logiops/diagrams';
+import { OperationFileUi } from '../../components/logiops/operation-file-ui';
 import { LogiOpsSchema } from '../../components/logiops/schema';
 import { LogiOpsAccess, LogiOpsAccessInline } from '../../components/logiops/access';
 import { LOGIOPS_SIGNUP_URL, siteLinks } from '../../lib/links';
@@ -197,7 +198,7 @@ export default async function LogiOpsPage() {
           aria-hidden
           className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(8,12,20,0.9)_0%,rgba(8,12,20,0.65)_50%,rgba(8,12,20,0.25)_100%)]"
         />
-        <div className="container-x">
+        <div className="container-x grid items-end gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="max-w-3xl">
             <Breadcrumbs items={[{ label: 'LogiOps', href: '/logiops' }]} className="mb-8" />
             <Reveal>
@@ -250,6 +251,8 @@ export default async function LogiOpsPage() {
             </Reveal>
           </div>
 
+          {/* The product, drawn: one file holding documents, mail and timeline. */}
+          <OperationFileUi className="hidden sm:block lg:mb-2" />
         </div>
       </section>
 

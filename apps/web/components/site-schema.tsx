@@ -47,6 +47,12 @@ export function SiteSchema({ content, origin }: { content: SiteContent; origin: 
         logo: brand?.logoUrl || absoluteUrl('/logo.png'),
         image: brand?.logoUrl || absoluteUrl('/logo.png'),
         brand: { '@type': 'Brand', name: 'LogiOps', url: absoluteUrl('/logiops') },
+        founder: {
+          '@type': 'Person',
+          '@id': `${absoluteUrl('/arda-sarisac')}#person`,
+          name: 'Arda Sarısaç',
+          url: absoluteUrl('/arda-sarisac'),
+        },
         ...(sameAs.length > 0 ? { sameAs } : {}),
         ...(phone
           ? {

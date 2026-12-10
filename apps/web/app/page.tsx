@@ -9,7 +9,6 @@ import { getSiteContent } from '../lib/content';
 import { getUi, t } from '../lib/i18n';
 import { Hero } from '../components/sections/hero';
 import { LogosMarquee } from '../components/sections/logos';
-import { CapabilityStrip } from '../components/sections/capability-strip';
 import { Services } from '../components/sections/services';
 import { Stats } from '../components/sections/stats';
 import { About } from '../components/sections/about';
@@ -18,7 +17,10 @@ import { Testimonials } from '../components/sections/testimonials';
 import { Process } from '../components/sections/process';
 import { Contact } from '../components/sections/contact';
 import { ImageBand } from '../components/sections/image-band';
-import { LogiOpsBand } from '../components/sections/logiops-band';
+import { Statement } from '../components/sections/statement';
+import { Products } from '../components/sections/products';
+import { FounderTeaser } from '../components/sections/founder-teaser';
+import { Cta } from '../components/sections/cta';
 import { PHOTOS } from '../lib/imagery';
 
 /**
@@ -33,6 +35,14 @@ const HOME_TITLE = 'Nexuva | LogiOps Lojistik SaaS ve Dijital Pazarlama';
 const HOME_DESCRIPTION =
   'Nexuva, lojistik ve dış ticaret operasyonları için LogiOps SaaS platformunu geliştirir; ' +
   'dijital pazarlama, web sitesi ve otomasyon çözümleri sunar.';
+
+/**
+ * The line under the headline. The panel's copy still describes an ad agency;
+ * this is the company as it is described everywhere else on the site.
+ */
+const HERO_SUBTITLE =
+  'LogiOps SaaS platformunu geliştiriyor; web sitesi, dijital pazarlama ve yapay zekâ destekli ' +
+  'otomasyon çözümleriyle işletmelerin süreçlerini daha verimli hâle getiriyoruz.';
 
 /** The home page's own metadata; the canonical is the deployment's origin. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,16 +64,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero hero={content.hero} />
-      {/* The slot under the hero. Client marks when there are any, and what we
-          actually do when there are not — never both, and never empty. */}
-      {content.logos.length > 0 ? (
-        <LogosMarquee logos={content.logos} label={ui.trustedBy} />
-      ) : (
-        <CapabilityStrip items={content.services.map((s) => t(s.title))} />
-      )}
+      <Hero hero={{ ...content.hero, subtitle: { ...content.hero.subtitle, tr: HERO_SUBTITLE } }} />
+      {content.logos.length > 0 && <LogosMarquee logos={content.logos} label={ui.trustedBy} />}
+      <Statement />
+      <Products />
       <Services meta={content.servicesMeta} services={content.services} />
-      <LogiOpsBand />
       <ImageBand
         photo={PHOTOS.office}
         title="Danışmanlık, yazılım ve pazarlama tek çatı altında."
@@ -71,10 +76,12 @@ export default async function HomePage() {
       />
       <Stats stats={content.stats} />
       <About about={content.about} />
+      <Process meta={content.processMeta} steps={content.process} />
+      <FounderTeaser />
       <References meta={content.referencesMeta} references={content.references} />
       <Testimonials meta={content.testimonialsMeta} testimonials={content.testimonials} />
-      <Process meta={content.processMeta} steps={content.process} />
       <Faq items={HOME_FAQ} pageUrl={absoluteUrl('/') || undefined} />
+      <Cta cta={content.cta} />
       <Contact
         contact={publicContact(content.contact)}
         services={content.services.map((s) => t(s.title))}

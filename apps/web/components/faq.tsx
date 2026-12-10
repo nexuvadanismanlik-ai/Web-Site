@@ -51,19 +51,22 @@ export function Faq({
             {title}
           </h2>
           <div className="rule-gold mt-6 w-20" />
-          <div className="divide-overlay/10 border-overlay/10 mt-10 divide-y border-y">
+          <div className="mt-10 space-y-3">
             {items.map((item) => (
-              <details key={item.question} className="group py-5">
-                <summary className="text-fg flex cursor-pointer list-none items-start justify-between gap-6 text-left text-base font-medium outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand)] sm:text-lg [&::-webkit-details-marker]:hidden">
+              <details
+                key={item.question}
+                className="group cta-band rounded-[var(--r-lg)] px-6 py-5 transition-colors open:border-white/20 sm:px-8"
+              >
+                <summary className="flex cursor-pointer list-none text-white items-start justify-between gap-6 text-left text-base font-medium outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold)] sm:text-lg [&::-webkit-details-marker]:hidden">
                   <h3 className="font-sans text-base font-medium sm:text-lg">{item.question}</h3>
                   <span
                     aria-hidden
-                    className="mt-1 shrink-0 text-xl leading-none transition-transform group-open:rotate-45"
+                    className="mt-1 shrink-0 text-xl leading-none text-[color:var(--gold)] transition-transform duration-300 group-open:rotate-45"
                   >
                     +
                   </span>
                 </summary>
-                <p className="prose-measure mt-3 text-base">{item.answer}</p>
+                <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-white/70">{item.answer}</p>
               </details>
             ))}
           </div>

@@ -21,7 +21,7 @@ export function SectionHeading({
           {t(meta.badge)}
         </span>
       </Reveal>
-      <Reveal delay={0.05}>
+      <Reveal delay={0.05} blur>
         <h2
           className="mt-5 font-heading text-3xl font-bold text-fg text-balance sm:text-4xl md:text-5xl"
           data-edit={basePath ? `${basePath}.title` : undefined}

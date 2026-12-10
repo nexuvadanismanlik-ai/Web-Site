@@ -131,6 +131,7 @@ export async function GET(): Promise<Response> {
   lines.push(`- [Rehber](${link('/rehber')})`);
   for (const guide of GUIDES) lines.push(`  - [${guide.title}](${link(guidePath(guide.slug))})`);
   lines.push(`- [Hakkımızda](${link('/about')})`);
+  lines.push(`- [Arda Sarısaç, Nexuva kurucusu](${link('/arda-sarisac')})`);
   lines.push(`- [Referanslar](${link('/references')})`);
   lines.push(`- [İletişim](${link('/contact')})`);
   lines.push(`- [Sitemap](${link('/sitemap.xml')})`);

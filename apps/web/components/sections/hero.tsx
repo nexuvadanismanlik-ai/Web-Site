@@ -6,6 +6,7 @@ import type { HeroContent } from '@nexuva/types';
 import { t } from '../../lib/i18n';
 import { PHOTOS, photoSrcSet, photoUrl } from '../../lib/imagery';
 import { Magnetic } from '../motion';
+import { HeroStrip } from './hero-strip';
 
 /**
  * The first screen: one full-bleed photograph with the headline over it.
@@ -107,6 +108,7 @@ export function Hero({ hero }: { hero: HeroContent }) {
             </Link>
           </div>
         </div>
+        <HeroStrip />
       </div>
     </section>
   );

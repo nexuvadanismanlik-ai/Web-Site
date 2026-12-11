@@ -29,10 +29,10 @@ export function FounderTeaser() {
             <Reveal delay={0.1}>
               <p className="mt-2 font-heading text-xl italic text-[color:var(--gold)] sm:text-2xl">Girişimci. Nexuva’nın kurucusu.</p>
               <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-white/75 sm:text-lg">
-                Nexuva’yı kuran, kendi teknoloji ürünlerini geliştiren ve farklı sektörlerdeki iş modellerini inceleyen bir girişimci. Amacı, fikirleri uygulanabilir teknoloji çözümlerine ve gerçek ürünlere dönüştürmek.
+                Nexuva’yı kuran, kendi teknoloji ürünlerini geliştiren ve farklı sektörlerdeki iş modellerini inceleyen bir girişimci. Reklamcılık ve lojistik sektörlerinde çalıştı; amacı fikirleri gerçek ürünlere dönüştürmek.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2 text-sm text-white/80">
-                {['Girişimcilik', 'Ürün geliştirme', 'Teknoloji ve iş geliştirme', 'Lojistik ve dış ticaret'].map((tag) => (
+                {['Girişimcilik', 'Ürün geliştirme', 'Lojistik ve dış ticaret', 'Reklamcılık deneyimi'].map((tag) => (
                   <li key={tag} className="rounded-full border border-white/15 px-4 py-1.5">{tag}</li>
                 ))}
               </ul>

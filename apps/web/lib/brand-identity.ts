@@ -21,7 +21,7 @@ export const BRAND_DEFINITION =
  * that it can be used today.
  */
 export const RAVENA_DEFINITION =
-  'Ravena, Nexuva’nın geliştirmekte olduğu bir üründür: işletmelerin web sitesi, dijital ' +
+  'Ravena, Nexuva’nın geliştirmekte olduğu bir üründür: işletmelerin kurumsal web sitesi, landing page, dijital ' +
   'varlık, SEO altyapısı, yönetim ve otomasyon ihtiyaçlarını tek çözüm yaklaşımı altında ' +
   'bir araya getirmeyi hedefler. İlk aşamada diş klinikleri ve randevu odaklı işletmelere ' +
   'yöneliktir.';

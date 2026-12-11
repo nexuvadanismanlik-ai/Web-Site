@@ -3,7 +3,7 @@ import { LEAD_BUDGET_BANDS } from '@nexuva/shared';
 import type { Metadata } from 'next';
 import { pageMetadata } from '../lib/seo';
 import { absoluteUrl } from '../lib/origin';
-import { HOME_FAQ } from '../lib/service-details';
+import { HOME_FAQ } from '../lib/home-faq';
 import { Faq } from '../components/faq';
 import { getSiteContent } from '../lib/content';
 import { getUi } from '../lib/i18n';

@@ -10,6 +10,7 @@ import { EditOverlay } from '../components/edit-overlay';
 import { Analytics } from '../components/analytics';
 import { WhatsAppButton } from '../components/site/whatsapp-button';
 import { Integrations } from '../components/integrations';
+import { ConsentGate, CookieBanner } from '../components/cookie-consent';
 import { SiteSchema } from '../components/site-schema';
 import './globals.css';
 
@@ -166,7 +167,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SiteSchema content={content} origin={siteOrigin()} />
         <WhatsAppButton />
         <Analytics />
-        <Integrations config={content.integrations} />
+        <ConsentGate>
+          <Integrations config={content.integrations} />
+        </ConsentGate>
+        <CookieBanner />
       </body>
     </html>
   );

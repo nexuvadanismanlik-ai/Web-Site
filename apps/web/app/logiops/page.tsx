@@ -12,10 +12,10 @@ import { Faq } from '../../components/faq';
 import { LOGIOPS_FAQ } from '../../components/logiops/faq-data';
 import { Reveal, Stagger, StaggerItem } from '../../components/motion';
 import {
-  FlowDiagram,
   ScatteredVsFile,
 } from '../../components/logiops/diagrams';
 import { OperationFileUi } from '../../components/logiops/operation-file-ui';
+import { TickFlow } from '../../components/logiops/tick-flow';
 import { LogiOpsScrollDemo } from '../../components/logiops/logiops-scroll-demo';
 import { LogiOpsSchema } from '../../components/logiops/schema';
 import { LogiOpsAccess, LogiOpsAccessInline } from '../../components/logiops/access';
@@ -320,7 +320,7 @@ export default async function LogiOpsPage() {
               />
             </Reveal>
             <Reveal delay={0.1}>
-              <FlowDiagram
+              <TickFlow
                 steps={[
                   { title: 'Operasyonu oluştur', body: 'Müşteri ve taşıma bilgileri bir kez girilir.' },
                   { title: 'Süreci yönet', body: 'Operasyon, saha ve muhasebe aynı dosya üzerinde çalışır.' },

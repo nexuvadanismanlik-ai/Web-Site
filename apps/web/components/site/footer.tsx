@@ -1,4 +1,5 @@
 import { COMPANY, confirmedAddress, confirmedPhone, telHref } from '../../lib/verified-facts';
+import { CookieSettingsButton } from '../cookie-consent';
 import Link from 'next/link';
 import type { SiteContent } from '@nexuva/types';
 import { t } from '../../lib/i18n';
@@ -232,6 +233,7 @@ export function Footer({ content }: { content: SiteContent }) {
             <Link href="/gizlilik" className="hover:text-fg transition-colors">
               Gizlilik ve Çerez Politikası
             </Link>
+            <CookieSettingsButton className="hover:text-fg transition-colors" />
           </nav>
         </div>
       </div>

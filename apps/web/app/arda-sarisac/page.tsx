@@ -24,12 +24,19 @@ import { getSiteContent } from '../../lib/content';
 const TITLE = 'Arda Sarısaç | Girişimci, Nexuva Kurucusu';
 const DESCRIPTION =
   'Arda Sarısaç, girişimci ve Nexuva’nın kurucusudur. Kendi teknoloji ürünlerini geliştirir; ' +
-  'lojistik ve dış ticaret teknolojileri, SaaS ve ERP çözümleri ile dijital dönüşüm üzerine çalışır.';
+  'lojistik ve dış ticaret teknolojileri, SaaS ve ERP çözümleri ile dijital dönüşüm üzerine çalışır; reklamcılık ve lojistik sektörlerinde deneyim sahibidir.';
 const POSITIONING = 'Founder at Nexuva | Entrepreneur | Technology & Business Development | SaaS & ERP Solutions';
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ path: '/arda-sarisac', title: TITLE, absoluteTitle: true, description: DESCRIPTION });
 }
+
+const EXPERIENCE = [
+  { title: 'Girişimcilik', text: 'Daha önce farklı girişimlerde bulundu; fikirleri hayata geçirmenin pratik tarafını bu girişimlerde öğrendi.' },
+  { title: 'Reklamcılık', text: 'Daha önce reklamcılık alanında hizmet verdi; Arvens gibi markalarla çalıştı.' },
+  { title: 'Lojistik', text: 'Lojistik sektöründe Uğur Lojistik ve Scorpius Global Lojistik gibi firmalarda çalıştı; sektörün günlük operasyonunu içeriden gördü.' },
+  { title: 'Gümrük', text: 'Kızılkaya Gümrük Müşavirliği’nde staj yaptı; dış ticaret ve gümrük süreçlerini yakından tanıdı.' },
+] as const;
 
 const AREAS = [
   { title: 'Girişimcilik', text: 'Bir fikri ürüne, ürünü sürdürülebilir bir iş modeline dönüştürmeye odaklanır.' },
@@ -53,7 +60,7 @@ export default async function FounderPage() {
     url,
     email,
     worksFor: { '@id': `${home}#organization` },
-    knowsAbout: ['SaaS', 'ERP', 'Lojistik teknolojisi', 'Dijital dönüşüm', 'Girişimcilik', 'Ürün geliştirme', 'İş süreçleri otomasyonu'],
+    knowsAbout: ['SaaS', 'ERP', 'Lojistik teknolojisi', 'Dijital dönüşüm', 'Lojistik ve dış ticaret', 'Gümrük süreçleri', 'Girişimcilik', 'Ürün geliştirme', 'İş süreçleri otomasyonu'],
     ...(LINKEDIN_URL ? { sameAs: [LINKEDIN_URL] } : {}),
   };
 
@@ -168,6 +175,23 @@ export default async function FounderPage() {
             </Stagger>
 
             <Reveal delay={0.1}>
+              <h2 className="font-heading mt-14 text-2xl text-fg sm:text-3xl">Deneyim</h2>
+              <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-muted">
+                Nexuva’dan önce de farklı alanlarda çalıştı; bugünkü ürünlerin arkasındaki birikim bu yoldan geliyor.
+              </p>
+            </Reveal>
+            <Stagger className="mt-6 grid gap-4 sm:grid-cols-2" gap={0.08}>
+              {EXPERIENCE.map((item) => (
+                <StaggerItem key={item.title}>
+                  <div className="card-surface h-full rounded-[var(--r-lg)] p-6">
+                    <h3 className="font-heading text-lg text-fg">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+
+            <Reveal delay={0.1}>
               <h2 className="font-heading mt-14 text-2xl text-fg sm:text-3xl">Nexuva ürünleri</h2>
               <ul className="mt-5 space-y-3 text-base text-muted">
                 <li>
@@ -177,10 +201,10 @@ export default async function FounderPage() {
                   — lojistik ve dış ticaret operasyon yönetimi SaaS platformu.
                 </li>
                 <li>
-                  <Link href="/#urunler" className="font-medium text-fg underline decoration-[color:var(--gold)] underline-offset-4">
+                  <Link href="/#ravena" className="font-medium text-fg underline decoration-[color:var(--gold)] underline-offset-4">
                     Ravena
                   </Link>{' '}
-                  — belirli sektörler için web siteleri üreten, yöneten ve otomatik e-posta gönderen platform.
+                  — kurumsal web sitesi, landing page ve SEO optimizasyonunu içinde barındıran, geliştirme aşamasındaki ürün.
                 </li>
               </ul>
             </Reveal>

@@ -63,8 +63,7 @@ export function Products() {
                 </div>
                 <h3 className="display-2 mt-3 text-fg">Ravena</h3>
                 <p className="mt-4 text-base leading-relaxed text-muted">
-                  İşletmenin dijital ihtiyaçlarını tek çözüm yaklaşımı altında bir araya getirmeyi hedefliyoruz: kendi web sitesi, dijital varlığı, SEO altyapısı, yönetim paneli ve ihtiyaca göre otomasyon.
-                </p>
+                  Kurumsal web sitesi, landing page ve SEO optimizasyonu ayrı hizmetler değil, Ravena’nın içindedir. Hedefimiz; işletmenin web sitesini, dijital varlığını, yönetim panelini ve otomasyonlarını tek çözüm yaklaşımı altında bir araya getirmek.</p>
                 <p className="mt-4 text-sm leading-relaxed text-muted">
                   İlk aşamada diş kliniklerine ve randevu odaklı işletmelere yönelik geliştiriliyor. Ravena henüz kullanıma açık değil.
                 </p>

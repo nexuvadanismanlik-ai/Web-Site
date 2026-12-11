@@ -1,13 +1,14 @@
-import { ScrollWords } from '../scroll-words';
+import Link from 'next/link';
 import { Reveal, Stagger, StaggerItem } from '../motion';
 
 /**
- * What Nexuva is, in one sentence, and the three things that follow from it.
+ * What Nexuva is, said once and plainly.
  *
- * The sentence is the page's thesis and the only thing here that moves with
- * the reader: its words take their colour as they arrive. The principles under
- * it are set as plain columns under a gold rule, not as cards — they are three
- * statements, and a box around each would only add weight.
+ * The sentence is fully readable from the first frame — it does not fade in
+ * from grey as the page scrolls, which read as a half-loaded page. It is set
+ * large in two lines of thought: the company, then the two products it builds,
+ * each product a link. The three principles under it are columns under a gold
+ * rule rather than boxes.
  */
 const PRINCIPLES = [
   { title: 'Kendi ürünlerimiz', text: 'LogiOps ve Ravena’yı kendi vizyonumuzla, kendi ekibimizle geliştiriyoruz.' },
@@ -19,16 +20,34 @@ export function Statement() {
   return (
     <section className="section" aria-labelledby="nexuva-nedir">
       <div className="container-x">
-        <div className="max-w-5xl">
-          <h2 id="nexuva-nedir" className="sr-only">
-            Nexuva nedir?
-          </h2>
-          <ScrollWords
-            className="font-heading text-[1.75rem] leading-[1.25] text-fg sm:text-4xl md:text-5xl md:leading-[1.2]"
-            text="Nexuva, kendi teknoloji ürünlerini geliştiren bir teknoloji ve iş çözümleri şirketidir. Yazılım, otomasyon ve dijital platformlarla işletmelerin süreçlerini dönüştürüyoruz."
-          />
+        <div className="grid gap-10 lg:grid-cols-[0.35fr_1fr] lg:gap-16">
+          <Reveal>
+            <h2 id="nexuva-nedir" className="font-heading text-lg text-muted">
+              Nexuva nedir?
+            </h2>
+          </Reveal>
+          <div className="max-w-4xl">
+            <Reveal blur>
+              <p className="font-heading text-[1.75rem] leading-[1.25] text-fg text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.2]">
+                Nexuva, kendi teknoloji ürünlerini geliştiren bir teknoloji ve iş çözümleri şirketidir.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-muted sm:text-xl">
+                Lojistik ve dış ticaret için{' '}
+                <Link href="/logiops" className="text-fg underline decoration-[color:var(--gold)] underline-offset-[6px] hover:opacity-75">
+                  LogiOps
+                </Link>
+                ’u, işletmelerin web sitesi, SEO ve yönetim ihtiyaçlarını tek çatı altında toplamayı hedefleyen{' '}
+                <Link href="/#ravena" className="text-fg underline decoration-[color:var(--gold)] underline-offset-[6px] hover:opacity-75">
+                  Ravena
+                </Link>
+                ’yı geliştiriyoruz.
+              </p>
+            </Reveal>
+          </div>
         </div>
-        <Stagger className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8" gap={0.1}>
+        <Stagger className="mt-16 grid gap-10 border-t border-overlay/10 pt-12 md:grid-cols-3 md:gap-8" gap={0.1}>
           {PRINCIPLES.map((p) => (
             <StaggerItem key={p.title}>
               <div className="rule-gold w-12" aria-hidden />
@@ -37,9 +56,6 @@ export function Statement() {
             </StaggerItem>
           ))}
         </Stagger>
-        <Reveal>
-          <span className="sr-only">Nexuva’nın ürünleri LogiOps ve Ravena’dır.</span>
-        </Reveal>
       </div>
     </section>
   );

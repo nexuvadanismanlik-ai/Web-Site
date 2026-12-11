@@ -200,42 +200,6 @@ export const GUIDES: Guide[] = [
     related: ['freight-forwarder-nedir', 'awb-nedir'],
     cta: 'logiops',
   },
-  {
-    slug: 'kobi-google-ads-seo-nereden-baslamali',
-    title: 'Küçük işletmeler için Google Ads ve SEO: nereden başlanır?',
-    description:
-      'Google Ads ve SEO arasındaki fark, hangisinden başlanmalı ve ölçüm nasıl kurulur. Yeni web sitesi olan işletmeler için sade bir yol haritası.',
-    answer:
-      'Google Ads para karşılığında hemen görünürlük sağlar, SEO ise zamanla birikir. Yeni bir web sitesi için sağlıklı yol; önce ölçümü kurmak, sonra hem hedefli reklamla veri toplamak hem de sayfaları arama niyetine göre geliştirmektir.',
-    sections: [
-      {
-        heading: 'Google Ads ve SEO arasındaki fark',
-        paragraphs: [
-          'Reklam yayında olduğu sürece görünürsünüz ve bütçeyi kapattığınızda görünürlük biter. SEO yatırımı ise içerik ve teknik düzenin zamanla birikmesine dayanır; sonuç haftalar ve aylar içinde gelir, reklam gibi hemen gelmez.',
-        ],
-      },
-      {
-        heading: 'Önce ölçüm',
-        paragraphs: [
-          'Hangi kaynaktan kaç ziyaretçi geldiğini ve kaçının form doldurduğunu veya aradığını bilmeden yapılan reklam ve SEO çalışması yönsüz kalır. Telefon, WhatsApp ve form gibi tıklamaların takibi ilk kurulması gereken şeydir.',
-        ],
-      },
-      {
-        heading: 'Yerel görünürlük',
-        paragraphs: [
-          'Belirli bir bölgede hizmet veren işletmeler için Google İşletme Profili, tutarlı adres ve telefon bilgisi ve müşteri yorumları arama sonuçlarında belirleyici olabilir.',
-        ],
-      },
-      {
-        heading: 'Gerçekçi beklenti',
-        paragraphs: [
-          'Yeni bir alan adı ve az sayıda sayfa ile rekabetli aramalarda üst sıralara çıkmak zaman alır. İlk dönemde hedef, markanın adıyla aranınca doğru sonuç vermek ve hedefli aramalarda ilk verileri toplamaktır.',
-        ],
-      },
-    ],
-    related: [],
-    cta: 'contact',
-  },
 ];
 
 export const guideBySlug = (slug: string): Guide | undefined => GUIDES.find((g) => g.slug === slug);

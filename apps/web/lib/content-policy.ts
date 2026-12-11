@@ -1,5 +1,6 @@
 import type { SiteContent } from '@nexuva/types';
 import { BRAND_DEFINITION } from './brand-identity';
+import type { ProcessStep } from '@nexuva/types';
 import { COMPANY, SOCIAL } from './verified-facts';
 
 /**
@@ -35,30 +36,90 @@ function hasClaim(value: Localized | string): boolean {
 const ADDRESS = { tr: COMPANY.address, en: 'Beylikdüzü, Istanbul' };
 const DEFINITION = { tr: BRAND_DEFINITION, en: BRAND_DEFINITION };
 
+const L = (tr: string) => ({ tr, en: tr });
+
+/**
+ * Nexuva is a technology and business-solutions company that builds its own
+ * products (owner brief, 11.12.2026). The panel still describes an ad agency:
+ * its services list carries Google Ads, Meta Ads, SEO, landing pages and
+ * brand consultancy, none of which is offered as a separate service any more.
+ * They are removed here rather than edited in the database, and the panel's
+ * references and testimonials are withheld until each one is confirmed as real
+ * and cleared for publication.
+ */
+const FOUR_STEPS: ProcessStep[] = [
+  { id: 'step-discover', icon: 'search', title: L('Keşif ve ihtiyaç analizi'), description: L('İşin gerçek ihtiyacını ve mevcut süreci birlikte netleştiririz.') },
+  { id: 'step-design', icon: 'compass', title: L('Çözüm ve strateji tasarımı'), description: L('Kapsamı, mimariyi ve yol haritasını belirleriz.') },
+  { id: 'step-build', icon: 'code', title: L('Geliştirme ve test'), description: L('Çözümü geliştirir, canlıya çıkmadan önce test ederiz.') },
+  { id: 'step-launch', icon: 'rocket', title: L('Yayına alma ve sürekli iyileştirme'), description: L('Yayına alır, kullanımdan öğrendiklerimizle geliştirmeyi sürdürürüz.') },
+];
+
 export function applyContentPolicy(content: SiteContent): SiteContent {
   const about = content.about;
-  const highlights = (about?.highlights ?? []).filter((h) => !hasClaim(h.text) && !hasClaim(h.title));
   const sinceHighlight = {
     icon: 'map-pin',
     title: { tr: COMPANY.since, en: 'Since 2022' },
     text: { tr: `${COMPANY.foundingYear}’den beri İstanbul ${COMPANY.locality}’nde çalışıyoruz.`, en: 'Working from Beylikdüzü, Istanbul since 2022.' },
   };
-  const paragraphs = (about?.paragraphs ?? []).filter((p) => !hasClaim(p));
 
   const referencesMeta = content.referencesMeta;
 
   return {
     ...content,
+    services: [],
+    servicesMeta: { badge: L('Çözümler'), title: L('İşletmenize özel çözümler'), subtitle: L('') },
+    references: [],
+    testimonials: [],
+    process: FOUR_STEPS,
+    processMeta: { badge: L('Çalışma yöntemimiz'), title: L('Fikirden ürüne dört adım.'), subtitle: L('') },
+    nav: [
+      { label: L('Anasayfa'), href: '/' },
+      { label: L('LogiOps'), href: '/logiops' },
+      { label: L('Ravena'), href: '/#ravena' },
+      { label: L('Hakkımızda'), href: '/about' },
+      { label: L('Kurucu'), href: '/arda-sarisac' },
+      { label: L('İletişim'), href: '/contact' },
+    ],
+    hero: {
+      ...content.hero,
+      badge: L('Teknoloji ve İş Çözümleri Şirketi'),
+      titleLead: L('Fikri ürüne, ürünü'),
+      titleHighlight: L('iş çözümüne dönüştürüyoruz.'),
+      subtitle: L('Nexuva, kendi teknoloji ürünlerini geliştirir. Lojistik ve dış ticaret için LogiOps’u, işletmelerin dijital ihtiyaçlarını bir araya getirmeyi hedefleyen Ravena’yı geliştiriyoruz.'),
+      primaryCta: { label: L('Ürünlerimizi keşfedin'), href: '/#urunler' },
+      secondaryCta: { label: L('İletişime geçin'), href: '/contact' },
+      metrics: [],
+    },
+    cta: { title: L('Bir ihtiyacınız ya da fikriniz mi var?'), subtitle: L('Kısaca yazın, birlikte değerlendirelim.'), button: { label: L('İletişime geçin'), href: '/contact' } },
     brand: { ...content.brand, phone: COMPANY.phone, email: COMPANY.email, address: ADDRESS, social: SOCIAL },
-    contact: { ...content.contact, phone: COMPANY.phone, email: COMPANY.email, address: ADDRESS },
-    footer: { ...content.footer, about: DEFINITION },
-    hero: { ...content.hero, metrics: [] },
-    stats: (content.stats ?? []).filter((s) => !hasClaim(String(s.value)) && !hasClaim(s.label)),
+    contact: {
+      ...content.contact,
+      badge: L('İletişim'),
+      title: L('Bizimle iletişime geçin'),
+      description: L('Ürünlerimiz ya da ihtiyacınız hakkında yazın, size dönüş yapalım. Doğrudan info@nexuva.tr adresine de yazabilirsiniz.'),
+      phone: COMPANY.phone, email: COMPANY.email, address: ADDRESS },
+    footer: {
+      ...content.footer,
+      about: DEFINITION,
+      columns: [
+        { title: L('Ürünler'), links: [{ label: L('LogiOps'), href: '/logiops' }, { label: L('Ravena'), href: '/#ravena' }] },
+        { title: L('Nexuva'), links: [{ label: L('Hakkımızda'), href: '/about' }, { label: L('Kurucu'), href: '/arda-sarisac' }, { label: L('İletişim'), href: '/contact' }] },
+      ],
+      cta: { label: L('İletişime geçin'), href: '/contact' },
+    },
+    stats: [],
     about: about
       ? {
           ...about,
-          highlights: [sinceHighlight, ...highlights].slice(0, 4),
-          paragraphs: [DEFINITION, ...paragraphs],
+          badge: L('Nexuva'),
+          title: L('Kendi teknolojisini geliştiren bir şirket.'),
+          highlights: [
+            { icon: 'layers', title: L('Kendi ürünlerimiz'), text: L('LogiOps ve Ravena’yı kendi ekibimizle, kendi vizyonumuzla geliştiriyoruz.') },
+            { icon: 'puzzle', title: L('İşletmeye özel çözümler'), text: L('Hazır kalıplar yerine işletmenin gerçek sürecine uyan çözümler kurarız.') },
+            { icon: 'workflow', title: L('Süreç odağı'), text: L('Önce işin nasıl yürüdüğünü anlar, sonra dijitalleştirir ve otomatikleştiririz.') },
+            sinceHighlight,
+          ],
+          paragraphs: [DEFINITION],
         }
       : about,
     referencesMeta: referencesMeta

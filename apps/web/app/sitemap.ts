@@ -23,7 +23,6 @@ const FIXED: { path: string; priority: number }[] = [
   { path: '/services', priority: 0.9 },
   { path: '/logiops', priority: 0.9 },
   { path: '/rehber', priority: 0.8 },
-  { path: '/references', priority: 0.7 },
   { path: '/about', priority: 0.7 },
   { path: '/arda-sarisac', priority: 0.7 },
   { path: '/contact', priority: 0.7 },

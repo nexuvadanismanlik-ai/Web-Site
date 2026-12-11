@@ -6,22 +6,15 @@ import { absoluteUrl } from '../lib/origin';
 import { HOME_FAQ } from '../lib/service-details';
 import { Faq } from '../components/faq';
 import { getSiteContent } from '../lib/content';
-import { getUi, t } from '../lib/i18n';
+import { getUi } from '../lib/i18n';
 import { Hero } from '../components/sections/hero';
 import { LogosMarquee } from '../components/sections/logos';
-import { Services } from '../components/sections/services';
-import { Stats } from '../components/sections/stats';
-import { About } from '../components/sections/about';
-import { References } from '../components/sections/references';
-import { Testimonials } from '../components/sections/testimonials';
 import { Process } from '../components/sections/process';
 import { Contact } from '../components/sections/contact';
-import { ImageBand } from '../components/sections/image-band';
 import { Statement } from '../components/sections/statement';
 import { Products } from '../components/sections/products';
+import { Solutions } from '../components/sections/solutions';
 import { FounderTeaser } from '../components/sections/founder-teaser';
-import { Cta } from '../components/sections/cta';
-import { PHOTOS } from '../lib/imagery';
 
 /**
  * What the home page says in search results.
@@ -31,10 +24,10 @@ import { PHOTOS } from '../lib/imagery';
  * software company with a product (LogiOps) and a marketing practice, in that
  * order of weight, and the title says so.
  */
-const HOME_TITLE = 'Nexuva | LogiOps Lojistik SaaS ve Dijital Pazarlama';
+const HOME_TITLE = 'Nexuva | Teknoloji ve İş Çözümleri Şirketi: LogiOps ve Ravena';
 const HOME_DESCRIPTION =
-  'Nexuva, lojistik ve dış ticaret operasyonları için LogiOps SaaS platformunu geliştirir; ' +
-  'dijital pazarlama, web sitesi ve otomasyon çözümleri sunar.';
+  'Nexuva, kendi teknoloji ürünlerini geliştiren bir teknoloji ve iş çözümleri şirketidir. ' +
+  'Lojistik ve dış ticaret için LogiOps’u geliştirir; Ravena geliştirme aşamasındadır.';
 
 /**
  * The line under the headline. The panel's copy still describes an ad agency;
@@ -68,23 +61,13 @@ export default async function HomePage() {
       {content.logos.length > 0 && <LogosMarquee logos={content.logos} label={ui.trustedBy} />}
       <Statement />
       <Products />
-      <Services meta={content.servicesMeta} services={content.services} />
-      <ImageBand
-        photo={PHOTOS.office}
-        title="Danışmanlık, yazılım ve pazarlama tek çatı altında."
-        text="Web sitesi, reklam ve otomasyon işleri ayrı ayrı değil, aynı hedefe bağlı tek bir planla yürür."
-      />
-      <Stats stats={content.stats} />
-      <About about={content.about} />
+      <Solutions />
       <Process meta={content.processMeta} steps={content.process} />
       <FounderTeaser />
-      <References meta={content.referencesMeta} references={content.references} />
-      <Testimonials meta={content.testimonialsMeta} testimonials={content.testimonials} />
       <Faq items={HOME_FAQ} pageUrl={absoluteUrl('/') || undefined} />
-      <Cta cta={content.cta} />
       <Contact
         contact={publicContact(content.contact)}
-        services={content.services.map((s) => t(s.title))}
+        services={['LogiOps', 'Ravena', 'Yazılım ve otomasyon', 'Danışmanlık', 'Diğer']}
         budgets={[...LEAD_BUDGET_BANDS]}
         uiText={content.uiText}
         integrations={content.integrations}

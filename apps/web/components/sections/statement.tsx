@@ -1,14 +1,20 @@
-import Link from 'next/link';
 import { ScrollWords } from '../scroll-words';
-import { Reveal } from '../motion';
+import { Reveal, Stagger, StaggerItem } from '../motion';
 
 /**
- * What Nexuva is, in one sentence, straight after the hero.
+ * What Nexuva is, in one sentence, and the three things that follow from it.
  *
- * The sentence is the page's thesis and the only thing here that moves: its
- * words take their colour as the reader arrives. The two links under it are
- * the two things a first-time visitor most often wants next.
+ * The sentence is the page's thesis and the only thing here that moves with
+ * the reader: its words take their colour as they arrive. The principles under
+ * it are set as plain columns under a gold rule, not as cards — they are three
+ * statements, and a box around each would only add weight.
  */
+const PRINCIPLES = [
+  { title: 'Kendi ürünlerimiz', text: 'LogiOps ve Ravena’yı kendi vizyonumuzla, kendi ekibimizle geliştiriyoruz.' },
+  { title: 'İşletmeye özel çözümler', text: 'Hazır kalıplar yerine işletmenin gerçek sürecine uyan yazılım ve platformlar kurarız.' },
+  { title: 'Uzun vadeli bakış', text: 'Bir iş süreci tek seferlik değil, sürekli iyileşen bir sistem olmalı.' },
+] as const;
+
 export function Statement() {
   return (
     <section className="section" aria-labelledby="nexuva-nedir">
@@ -19,22 +25,21 @@ export function Statement() {
           </h2>
           <ScrollWords
             className="font-heading text-[1.75rem] leading-[1.25] text-fg sm:text-4xl md:text-5xl md:leading-[1.2]"
-            text="Nexuva; lojistik ve dış ticaret için LogiOps’u, sektöre özel web siteleri için Ravena’yı geliştiren; yazılım, otomasyon ve dijital dönüşüm çözümleri sunan bir teknoloji ve iş çözümleri şirketidir."
+            text="Nexuva, kendi teknoloji ürünlerini geliştiren bir teknoloji ve iş çözümleri şirketidir. Yazılım, otomasyon ve dijital platformlarla işletmelerin süreçlerini dönüştürüyoruz."
           />
-          <Reveal delay={0.1}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium">
-              <Link href="/logiops" className="text-fg underline decoration-[color:var(--gold)] underline-offset-[6px] hover:opacity-75">
-                LogiOps’u inceleyin
-              </Link>
-              <Link href="/arda-sarisac" className="text-fg underline decoration-[color:var(--gold)] underline-offset-[6px] hover:opacity-75">
-                Kurucu: Arda Sarısaç
-              </Link>
-              <Link href="/about" className="text-muted underline-offset-[6px] hover:underline">
-                Nexuva hakkında
-              </Link>
-            </div>
-          </Reveal>
         </div>
+        <Stagger className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8" gap={0.1}>
+          {PRINCIPLES.map((p) => (
+            <StaggerItem key={p.title}>
+              <div className="rule-gold w-12" aria-hidden />
+              <h3 className="mt-5 font-heading text-xl text-fg">{p.title}</h3>
+              <p className="mt-2 max-w-[34ch] text-sm leading-relaxed text-muted">{p.text}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <Reveal>
+          <span className="sr-only">Nexuva’nın ürünleri LogiOps ve Ravena’dır.</span>
+        </Reveal>
       </div>
     </section>
   );

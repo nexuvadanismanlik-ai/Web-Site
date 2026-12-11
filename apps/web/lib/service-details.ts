@@ -408,9 +408,14 @@ export const HOME_FAQ: FaqItem[] = [
     answer: BRAND_DEFINITION,
   },
   {
-    question: 'Nexuva hangi hizmetleri sunar?',
+    question: 'Nexuva’nın ürünleri nelerdir?',
     answer:
-      'Nexuva’nın hizmetleri: Google Ads yönetimi, Meta (Facebook ve Instagram) reklam yönetimi, SEO, kurumsal web sitesi, landing page, dijital marka danışmanlığı, otomasyon sistemleri ve LogiOps entegrasyonu.',
+      'LogiOps, lojistik ve dış ticaret operasyonlarını tek dosyada yöneten bir platformdur. Ravena, işletmelerin dijital ihtiyaçlarını bir araya getirmeyi hedefleyen, şu anda geliştirme aşamasındaki ikinci üründür.',
+  },
+  {
+    question: 'Ravena kullanıma açık mı?',
+    answer:
+      'Hayır. Ravena geliştirme aşamasındadır; ilk aşamada diş klinikleri ve randevu odaklı işletmelere yöneliktir. Bilgi almak için iletişim formunu kullanabilirsiniz.',
   },
   {
     question: 'LogiOps nedir?',
@@ -419,6 +424,6 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'Nexuva ile çalışmaya nasıl başlanır?',
     answer:
-      'İletişim formu veya e-posta ile talep bırakılır. İlk görüşmede ihtiyaç ve hedefler konuşulur, ardından kapsam ve yol haritası paylaşılır.',
+      'İletişim formu veya info@nexuva.tr adresi üzerinden yazılır. İlk görüşmede ihtiyaç konuşulur, ardından kapsam ve yol haritası paylaşılır.',
   },
 ];

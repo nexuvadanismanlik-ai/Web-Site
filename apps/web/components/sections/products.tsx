@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, Stagger, StaggerItem } from '../motion';
 import { OperationFileUi } from '../logiops/operation-file-ui';
+import { RavenaUi } from '../ravena/ravena-ui';
 
 /**
  * Nexuva's own products, side by side.
@@ -21,7 +22,7 @@ export function Products() {
           <div className="max-w-2xl">
             <span className="eyebrow">Nexuva ürünleri</span>
             <h2 id="urunler-baslik" className="display-2 mt-5 text-fg">
-              Kendi geliştirdiğimiz iki platform.
+              Kendi geliştirdiğimiz iki ürün.
             </h2>
           </div>
         </Reveal>
@@ -31,7 +32,7 @@ export function Products() {
             <article className="cta-band relative grid h-full gap-10 overflow-hidden rounded-[var(--r-xl)] p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:p-14">
               <div className="rule-gold absolute inset-x-10 top-0" aria-hidden />
               <div>
-                <p className="text-sm font-medium text-white/60">Lojistik ve dış ticaret · SaaS</p>
+                <p className="text-sm font-medium text-white/60">Lojistik ve dış ticaret · Kullanımda</p>
                 <h3 className="display-2 mt-3 text-white">LogiOps</h3>
                 <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-white/70">
                   Hava, kara ve deniz operasyonlarını, belgeleri, mailleri ve faturaları tek operasyon
@@ -48,33 +49,31 @@ export function Products() {
                   </Link>
                 </div>
               </div>
-              <OperationFileUi />
+              <Reveal delay={0.1}><OperationFileUi /></Reveal>
             </article>
           </StaggerItem>
 
           <StaggerItem className="h-full">
-            <article className="card-surface grid h-full gap-8 rounded-[var(--r-xl)] p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:p-14">
-              <div>
-                <div className="flex items-center gap-3">
-                  <p className="text-sm font-medium text-muted">Sektöre özel web siteleri</p>
-                  <span className="rounded-full border border-[color:var(--gold)]/50 px-3 py-1 text-xs text-fg">
-                    Geliştiriliyor
-                  </span>
+            <article id="ravena" className="card-surface grid h-full scroll-mt-28 gap-10 rounded-[var(--r-xl)] p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:p-14">
+              <RavenaUi className="order-2 lg:order-1" />
+              <div className="order-1 lg:order-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="text-sm font-medium text-muted">Randevu odaklı işletmeler · İlk aşama: diş klinikleri</p>
+                  <span className="rounded-full border border-[color:var(--gold)]/60 px-3 py-1 text-xs text-fg">Geliştirme aşamasında</span>
                 </div>
                 <h3 className="display-2 mt-3 text-fg">Ravena</h3>
-              </div>
-              <div>
-                <p className="text-base leading-relaxed text-muted">
-                  Belirli sektörlerdeki işletmeler için web sitesi üreten, bu siteleri yöneten ve otomatik
-                  e-postalar gönderen platform. Web sitesi hizmetimizi tek tek yapılan işler yerine Ravena
-                  projesi olarak sunuyoruz; SEO da platformun içinde yürütülür.
+                <p className="mt-4 text-base leading-relaxed text-muted">
+                  İşletmenin dijital ihtiyaçlarını tek çözüm yaklaşımı altında bir araya getirmeyi hedefliyoruz: kendi web sitesi, dijital varlığı, SEO altyapısı, yönetim paneli ve ihtiyaca göre otomasyon.
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  İlk aşamada diş kliniklerine ve randevu odaklı işletmelere yönelik geliştiriliyor. Ravena henüz kullanıma açık değil.
                 </p>
                 <Link
                   href="/contact"
                   data-cta="home-ravena"
                   className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-fg underline decoration-[color:var(--gold)] underline-offset-[6px] hover:opacity-75"
                 >
-                  Ravena hakkında bilgi alın
+                  Geliştirme süreci hakkında bilgi alın
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>

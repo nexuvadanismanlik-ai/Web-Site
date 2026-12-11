@@ -22,7 +22,7 @@ const ITEMS = [
   {
     name: 'Ravena',
     text: 'Sektöre özel web siteleri üreten, yöneten ve otomatik e-posta gönderen platform.',
-    href: '/#urunler',
+    href: '/#ravena',
   },
   {
     name: 'Yazılım ve otomasyon',

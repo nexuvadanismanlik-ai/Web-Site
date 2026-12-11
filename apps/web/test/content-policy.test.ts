@@ -49,10 +49,13 @@ test('the confirmed details and definition are put in their place', () => {
   assert.equal(out.contact.phone, '0535 529 5700');
   assert.equal(out.brand.phone, '0535 529 5700');
   assert.equal(out.contact.address.tr, 'Beylikdüzü, İstanbul');
-  assert.match(out.footer.about.tr ?? '', /teknoloji ve danışmanlık şirketidir/);
-  assert.equal(out.about.highlights[0]?.title.tr, '2022’den beri');
-  assert.equal(out.about.highlights.length, 2);
-  assert.match(out.about.paragraphs[0]?.tr ?? '', /teknoloji ve danışmanlık şirketidir/);
+  assert.match(out.footer.about.tr ?? '', /kendi teknoloji ürünlerini geliştiren/);
+  assert.equal(out.about.highlights[0]?.title.tr, 'Kendi ürünlerimiz');
+  assert.ok(out.about.highlights.some((h) => h.title.tr === '2022’den beri'));
+  assert.deepEqual(out.services, []);
+  assert.deepEqual(out.references, []);
+  assert.equal(out.process.length, 4);
+  assert.match(out.about.paragraphs[0]?.tr ?? '', /kendi teknoloji ürünlerini geliştiren/);
   assert.equal(out.referencesMeta.title.tr, 'Birlikte çalıştığımız markalar');
   assert.equal(out.referencesMeta.subtitle.tr, '');
 });

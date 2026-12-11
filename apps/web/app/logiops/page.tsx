@@ -16,6 +16,7 @@ import {
   ScatteredVsFile,
 } from '../../components/logiops/diagrams';
 import { OperationFileUi } from '../../components/logiops/operation-file-ui';
+import { LogiOpsScrollDemo } from '../../components/logiops/logiops-scroll-demo';
 import { LogiOpsSchema } from '../../components/logiops/schema';
 import { LogiOpsAccess, LogiOpsAccessInline } from '../../components/logiops/access';
 import { LOGIOPS_SIGNUP_URL, siteLinks } from '../../lib/links';
@@ -258,6 +259,8 @@ export default async function LogiOpsPage() {
 
 
       {/* ── Air, sea, road → one file ───────────────────────────────── */}
+      <LogiOpsScrollDemo />
+
       <section className="section">
         <div className="container-x">
           <Reveal>

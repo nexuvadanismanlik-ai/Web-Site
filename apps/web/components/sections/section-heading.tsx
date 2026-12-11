@@ -1,6 +1,7 @@
 import type { SectionMeta } from '@nexuva/types';
 import { t } from '../../lib/i18n';
 import { Reveal } from '../motion';
+import { WordsIn } from '../words-in';
 
 export function SectionHeading({
   meta,
@@ -21,14 +22,12 @@ export function SectionHeading({
           {t(meta.badge)}
         </span>
       </Reveal>
-      <Reveal delay={0.05} blur>
-        <h2
-          className="mt-5 font-heading text-3xl font-bold text-fg text-balance sm:text-4xl md:text-5xl"
-          data-edit={basePath ? `${basePath}.title` : undefined}
-        >
-          {t(meta.title)}
-        </h2>
-      </Reveal>
+      <h2
+        className="mt-5 font-heading text-3xl font-bold text-fg text-balance sm:text-4xl md:text-5xl"
+        data-edit={basePath ? `${basePath}.title` : undefined}
+      >
+        <WordsIn text={t(meta.title)} />
+      </h2>
       <Reveal delay={0.1}>
         <p
           className="mt-4 text-base leading-relaxed text-muted sm:text-lg"

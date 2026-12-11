@@ -85,6 +85,13 @@ const config = {
   },
   async redirects() {
     return [
+      // Nexuva no longer sells ad management, SEO or web-design services as
+      // separate offers; the old service pages fold into the one solutions page.
+      { source: '/services/:slug', destination: '/services/', permanent: true },
+      { source: '/rehber/kobi-google-ads-seo-nereden-baslamali', destination: '/rehber/', permanent: true },
+      // Client references are hidden until each one is confirmed as real and
+      // cleared for publication.
+      { source: '/references', destination: '/', permanent: false },
       // The LogiOps application moved to the product's own site.
       {
         source: '/logiops/basvuru',

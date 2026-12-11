@@ -24,11 +24,9 @@ const PAGES = {
   'index.html': '/',
   'about.html': '/about/',
   'services.html': '/services/',
-  'references.html': '/references/',
   'contact.html': '/contact/',
   'logiops.html': '/logiops/',
-  'services/google-ads.html': '/services/google-ads/',
-  'services/seo.html': '/services/seo/',
+  'arda-sarisac.html': '/arda-sarisac/',
 };
 
 function meta(html, attr, value) {
@@ -119,7 +117,7 @@ test('the 404 page says noindex and nothing else', () => {
   assert.deepEqual(canonical(html), []);
 });
 
-test('sitemap lists every page on this origin, services included', () => {
+test('sitemap lists every page on this origin', () => {
   const xml = read('sitemap.xml.body');
   const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
   for (const path of Object.values(PAGES)) assert.ok(locs.includes(`${ORIGIN}${path}`), path);
@@ -152,7 +150,7 @@ test('unconfirmed phone, address and placeholder social links are not on any pag
 });
 
 test('the approved brand definition is what machines are told', () => {
-  const definition = 'teknoloji ve danışmanlık şirketidir';
+  const definition = 'kendi teknoloji ürünlerini geliştiren';
   assert.ok(read('llms.txt.body').includes(definition));
   assert.ok(read('index.html').includes(definition), 'home JSON-LD / FAQ');
 });

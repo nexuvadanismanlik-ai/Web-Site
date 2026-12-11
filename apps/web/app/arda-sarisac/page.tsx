@@ -7,6 +7,7 @@ import { FOUNDER_LINKEDIN_URL as LINKEDIN_URL } from '../../lib/verified-facts';
 import { PageHero } from '../../components/sections/page-hero';
 import { Reveal, Stagger, StaggerItem } from '../../components/motion';
 import { Cta } from '../../components/sections/cta';
+import { FounderPortrait } from '../../components/sections/founder-portrait';
 import { getSiteContent } from '../../lib/content';
 
 /**
@@ -20,21 +21,21 @@ import { getSiteContent } from '../../lib/content';
  *
  * The portrait is a monogram until a photograph is supplied.
  */
-const TITLE = 'Arda Sarısaç | Nexuva Kurucusu';
+const TITLE = 'Arda Sarısaç | Girişimci, Nexuva Kurucusu';
 const DESCRIPTION =
-  'Arda Sarısaç, Nexuva’nın kurucusudur. Teknoloji ve iş geliştirme alanında; SaaS ve ERP çözümleri, ' +
-  'lojistik ve dış ticaret teknolojileri ile dijital dönüşüm üzerine çalışır.';
-const POSITIONING = 'Founder at Nexuva | Technology & Business Development | SaaS & ERP Solutions';
+  'Arda Sarısaç, girişimci ve Nexuva’nın kurucusudur. Kendi teknoloji ürünlerini geliştirir; ' +
+  'lojistik ve dış ticaret teknolojileri, SaaS ve ERP çözümleri ile dijital dönüşüm üzerine çalışır.';
+const POSITIONING = 'Founder at Nexuva | Entrepreneur | Technology & Business Development | SaaS & ERP Solutions';
 
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({ path: '/arda-sarisac', title: TITLE, absoluteTitle: true, description: DESCRIPTION });
 }
 
 const AREAS = [
-  { title: 'SaaS ve ERP çözümleri', text: 'İş süreçlerini tek platformda toplayan yazılımlar.' },
-  { title: 'Lojistik ve dış ticaret teknolojisi', text: 'Operasyon, belge ve finans süreçlerini birleştiren LogiOps.' },
-  { title: 'Dijital dönüşüm', text: 'Dağınık çalışan işletmelerin süreçlerini dijitale taşımak.' },
-  { title: 'Web platformu ve otomasyon', text: 'Sektöre özel web siteleri, otomatik e-postalar ve yapay zekâ destekli süreç otomasyonu: Ravena.' },
+  { title: 'Girişimcilik', text: 'Bir fikri ürüne, ürünü sürdürülebilir bir iş modeline dönüştürmeye odaklanır.' },
+  { title: 'Ürün geliştirme ve yeni iş modelleri', text: 'Farklı sektörlerdeki iş modellerini inceler; bunlardan kendi ürünlerini çıkarır.' },
+  { title: 'Lojistik ve dış ticaret', text: 'Sektörün operasyonel ihtiyaçlarını yakından tanır; LogiOps bu bilgiyle geliştirilmektedir.' },
+  { title: 'Fikirden uygulanabilir çözüme', text: 'Teknolojiyi, işletmenin günlük işleyişinde karşılığı olan çözümlere çevirmeyi hedefler.' },
 ] as const;
 
 export default async function FounderPage() {
@@ -47,12 +48,12 @@ export default async function FounderPage() {
     '@type': 'Person',
     '@id': `${url}#person`,
     name: 'Arda Sarısaç',
-    jobTitle: 'Kurucu',
+    jobTitle: 'Girişimci, Nexuva Kurucusu',
     description: DESCRIPTION,
     url,
     email,
     worksFor: { '@id': `${home}#organization` },
-    knowsAbout: ['SaaS', 'ERP', 'Lojistik teknolojisi', 'Dijital dönüşüm', 'Web platformları', 'İş süreçleri otomasyonu'],
+    knowsAbout: ['SaaS', 'ERP', 'Lojistik teknolojisi', 'Dijital dönüşüm', 'Girişimcilik', 'Ürün geliştirme', 'İş süreçleri otomasyonu'],
     ...(LINKEDIN_URL ? { sameAs: [LINKEDIN_URL] } : {}),
   };
 
@@ -78,7 +79,7 @@ export default async function FounderPage() {
     <>
       <PageHero
         breadcrumbs={[{ label: 'Arda Sarısaç', href: '/arda-sarisac' }]}
-        badge="Nexuva kurucusu"
+        badge="Girişimci · Nexuva kurucusu"
         title="Arda Sarısaç"
         subtitle={POSITIONING}
       />
@@ -87,14 +88,9 @@ export default async function FounderPage() {
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.4fr]">
           <Reveal>
             <aside className="card-surface rounded-[var(--r-xl)] p-8 lg:sticky lg:top-28 lg:self-start">
-              <div
-                aria-hidden
-                className="flex aspect-[4/5] items-center justify-center rounded-[var(--r-lg)] border border-[color:var(--gold)]/40 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--gold)_14%,transparent),transparent)] font-heading text-7xl text-[color:var(--gold)]"
-              >
-                AS
-              </div>
+              <FounderPortrait />
               <p className="mt-6 font-heading text-xl text-fg">Arda Sarısaç</p>
-              <p className="mt-1 text-sm text-muted">Kurucu, Nexuva</p>
+              <p className="mt-1 text-sm text-muted">Girişimci, Nexuva kurucusu</p>
               <div className="rule-gold mt-6 w-16" />
               <ul className="mt-6 space-y-3 text-sm">
                 {LINKEDIN_URL && (
@@ -131,45 +127,34 @@ export default async function FounderPage() {
 
           <div>
             <Reveal>
-              <h2 className="display-2 text-fg">Nexuva’nın kurucusu.</h2>
+              <h2 className="display-2 text-fg">Fikirleri ürüne dönüştüren bir girişimci.</h2>
             </Reveal>
             <div className="mt-8 space-y-5 text-base leading-relaxed text-muted sm:text-lg">
               <Reveal delay={0.05}>
                 <p>
-                  Arda Sarısaç, 2022’den beri faaliyet gösteren{' '}
-                  <Link href="/" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">
-                    Nexuva
-                  </Link>
-                  ’nın kurucusudur. Teknoloji ve iş geliştirme alanında çalışır; odağında iş süreçlerini daha
-                  verimli hâle getiren SaaS ve ERP çözümleri vardır.
+                  Arda Sarısaç bir girişimci. 2022’den beri faaliyet gösteren{' '}
+                  <Link href="/" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">Nexuva</Link>
+                  ’yı kurdu; teknoloji ve iş geliştirme perspektifiyle kendi ürünlerini geliştiriyor ve farklı sektörlerdeki iş modellerini inceliyor.
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
                 <p>
-                  Lojistik ve dış ticaret süreçlerine yönelik teknoloji geliştirir. Bu çalışmanın ürünü,
-                  Nexuva’nın geliştirdiği{' '}
-                  <Link href="/logiops" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">
-                    LogiOps
-                  </Link>{' '}
-                  platformudur: operasyon, belge, mail ve fatura süreçlerini tek operasyon dosyasında birleştirir.
+                  Lojistik ve dış ticaret sektörünün operasyonel ihtiyaçlarını yakından tanıyor. Bu bilgi,{' '}
+                  <Link href="/logiops" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">LogiOps</Link>
+                  ’un temelini oluşturuyor: operasyon, belge ve finans süreçlerini tek operasyon dosyasında birleştiren bir platform.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <p>
-                  Nexuva çatısı altında{' '}
-                  <Link href="/#urunler" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">
-                    Ravena
-                  </Link>{' '}
-                  platformu da geliştirilir: belirli sektörler için web siteleri üretir ve yönetir, otomatik
-                  e-postalar gönderir. Yapay zekâ destekli süreç otomasyonu ve dijital dönüşüm danışmanlığı da
-                  çalışma alanlarındandır. Ortak yaklaşım aynıdır: dağınık çalışan bir işi, ölçülebilir ve
-                  yönetilebilir bir sürece çevirmek.
+                  İkinci ürünü{' '}
+                  <Link href="/#ravena" className="text-fg underline decoration-[color:var(--gold)] underline-offset-4">Ravena</Link>
+                  , işletmelerin dijital ihtiyaçlarını tek çözüm yaklaşımı altında bir araya getirmeyi hedefliyor ve şu anda geliştirme aşamasında. Ortak çizgi aynı: bir fikri, işletmenin gerçekten kullanabileceği bir çözüme çevirmek.
                 </p>
               </Reveal>
             </div>
 
             <Reveal delay={0.1}>
-              <h2 className="font-heading mt-14 text-2xl text-fg sm:text-3xl">Çalışma alanları</h2>
+              <h2 className="font-heading mt-14 text-2xl text-fg sm:text-3xl">Yaklaşımı</h2>
             </Reveal>
             <Stagger className="mt-6 grid gap-4 sm:grid-cols-2" gap={0.08}>
               {AREAS.map((area) => (

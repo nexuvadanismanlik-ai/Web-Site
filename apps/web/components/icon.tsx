@@ -28,6 +28,9 @@ import {
   Rocket,
   Layers,
   BarChart3,
+  Search,
+  Puzzle,
+  Workflow,
 } from 'lucide-react';
 
 // Loose on purpose: lucide's ForwardRefExoticComponent props clash with a
@@ -91,6 +94,9 @@ export const iconMap: Record<string, IconComponent> = {
   zap: Zap,
   rocket: Rocket,
   layers: Layers,
+  search: Search,
+  puzzle: Puzzle,
+  workflow: Workflow,
   'bar-chart': BarChart3,
   'arrow-right': ArrowRight,
   'arrow-up-right': ArrowUpRight,

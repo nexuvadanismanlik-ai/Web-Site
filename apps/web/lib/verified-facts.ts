@@ -69,3 +69,10 @@ export function whatsappHref(): string {
 }
 
 export const WHATSAPP_HREF = whatsappHref();
+
+/**
+ * The founder's portrait, as a path under /public. Null until the owner
+ * supplies a photograph; the page then draws a monogram frame instead of
+ * inventing a picture.
+ */
+export const FOUNDER_PORTRAIT: string | null = null;

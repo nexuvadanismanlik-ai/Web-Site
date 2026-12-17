@@ -20,6 +20,7 @@ import { LogiOpsScrollDemo } from '../../components/logiops/logiops-scroll-demo'
 import { LogiOpsSchema } from '../../components/logiops/schema';
 import { LogiOpsAccess, LogiOpsAccessInline } from '../../components/logiops/access';
 import { LOGIOPS_SIGNUP_URL, siteLinks } from '../../lib/links';
+import { GUIDES, guidePath } from '../../lib/guides';
 
 /**
  * LogiOps — the product page.
@@ -448,6 +449,28 @@ export default async function LogiOpsPage() {
       <LogiOpsAccess links={links} />
 
       {/* ── 21 / 43 · Close ────────────────────────────────────────────── */}
+      <section className="section" aria-labelledby="rehber-baslik">
+        <div className="container-x">
+          <Reveal>
+            <h2 id="rehber-baslik" className="display-3 text-fg">
+              Dış ticaret operasyonu rehberi
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-base text-muted">
+              AWB, CMR, manifest, Incoterms ve operasyon süreçlerine dair kısa ve açık anlatımlar.
+            </p>
+          </Reveal>
+          <Stagger className="mt-8 grid gap-x-10 gap-y-2 sm:grid-cols-2" gap={0.04}>
+            {GUIDES.map((g) => (
+              <StaggerItem key={g.slug}>
+                <Link href={guidePath(g.slug)} className="block border-b border-overlay/10 py-3 text-base text-fg transition-colors hover:text-[color:var(--gold)]">
+                  {g.title}
+                </Link>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
       <Faq
         title="LogiOps hakkında sık sorulan sorular"
         items={LOGIOPS_FAQ}

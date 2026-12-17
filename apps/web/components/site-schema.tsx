@@ -10,7 +10,7 @@ import { BRAND_DEFINITION } from '../lib/brand-identity';
  * What this site is, in a form a machine can read.
  *
  * A search engine uses schema.org to decide what a page is about; a language
- * model answering "who does Google Ads management in Turkey" answers from pages
+ * model answering "who builds freight forwarder software in Turkey" answers from pages
  * whose meaning it could extract with confidence. JSON-LD is that meaning,
  * already extracted — so everything in it must be true.
  *

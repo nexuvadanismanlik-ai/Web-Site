@@ -14,6 +14,7 @@ import { Contact } from '../components/sections/contact';
 import { Statement } from '../components/sections/statement';
 import { Products } from '../components/sections/products';
 import { Solutions } from '../components/sections/solutions';
+import { References } from '../components/sections/references';
 import { FounderTeaser } from '../components/sections/founder-teaser';
 
 /**
@@ -63,6 +64,14 @@ export default async function HomePage() {
       <Products />
       <Solutions />
       <Process meta={content.processMeta} steps={content.process} />
+      <References
+        meta={{
+          badge: { tr: 'Referanslar', en: 'References' },
+          title: { tr: 'Birlikte çalıştığımız firmalar', en: 'Companies we work with' },
+          subtitle: { tr: '', en: '' },
+        }}
+        references={content.references}
+      />
       <FounderTeaser />
       <Faq items={HOME_FAQ} pageUrl={absoluteUrl('/') || undefined} />
       <Contact

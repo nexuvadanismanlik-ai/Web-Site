@@ -32,6 +32,10 @@ const live = {
       { tr: 'Strateji, tasarım, mühendislik ve büyüme disiplinlerini tek ekipte birleştiriyoruz.' },
     ],
   },
+  references: [
+    { id: 'r1', name: 'Arvens', category: { tr: 'Giyim', en: 'Clothing' } },
+    { id: 'r2', name: 'Scorpius Global Lojistik', category: { tr: 'Lojistik', en: 'Logistics' } },
+  ],
   referencesMeta: {
     title: { tr: "Türkiye'nin öncü markaları bize güveniyor", en: 'Leading brands trust us' },
     subtitle: { tr: "Farklı sektörlerden 120'den fazla markayla dijital başarı hikâyeleri yazdık.", en: 'We have written digital success stories with 120+ brands across industries.' },
@@ -53,7 +57,7 @@ test('the confirmed details and definition are put in their place', () => {
   assert.equal(out.about.highlights[0]?.title.tr, 'Kendi ürünlerimiz');
   assert.ok(out.about.highlights.some((h) => h.title.tr === '2022’den beri'));
   assert.deepEqual(out.services, []);
-  assert.deepEqual(out.references, []);
+  assert.deepEqual(out.references.map((r) => r.name), ['Scorpius Global Lojistik']);
   assert.equal(out.process.length, 4);
   assert.match(out.about.paragraphs[0]?.tr ?? '', /kendi teknoloji ürünlerini geliştiren/);
   assert.equal(out.referencesMeta.title.tr, 'Birlikte çalıştığımız markalar');

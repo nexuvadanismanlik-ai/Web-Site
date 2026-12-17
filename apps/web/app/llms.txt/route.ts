@@ -1,9 +1,8 @@
 import { getSiteContent } from '../../lib/content';
 import { t } from '../../lib/i18n';
 import { absoluteUrl } from '../../lib/origin';
-import { servicePath } from '../../lib/services';
 import { GUIDES, guidePath } from '../../lib/guides';
-import { BRAND_DEFINITION } from '../../lib/brand-identity';
+import { BRAND_DEFINITION, RAVENA_DEFINITION } from '../../lib/brand-identity';
 import { COMPANY, confirmedAddress, confirmedPhone } from '../../lib/verified-facts';
 
 
@@ -35,7 +34,6 @@ export async function GET(): Promise<Response> {
   const content = await getSiteContent();
   const link = (path: string) => absoluteUrl(path) || path;
   const brand = content.brand;
-  const services = content.services ?? [];
 
   const lines: string[] = [];
 
@@ -62,16 +60,13 @@ export async function GET(): Promise<Response> {
   lines.push(`- İletişim sayfası: ${link('/contact')}`);
   lines.push('');
 
-  if (services.length > 0) {
-    lines.push('## Hizmetler');
-    lines.push('');
-    for (const service of services) {
-      const title = t(service.title);
-      const description = t(service.description).replace(/\s+/g, ' ').trim();
-      lines.push(`- [${title}](${link(servicePath(service))}): ${description}`);
-    }
-    lines.push('');
-  }
+  lines.push('## Ne yapar, ne yapmaz');
+  lines.push('');
+  lines.push('- Kendi teknoloji ürünlerini geliştirir: LogiOps ve Ravena.');
+  lines.push('- İşletmelere özel yazılım, süreç otomasyonu ve dijital dönüşüm çözümleri sunar.');
+  lines.push('- Reklam yönetimi (Google Ads, Meta reklamları) hizmeti vermez.');
+  lines.push('- Kurumsal web sitesi, landing page ve SEO optimizasyonu, Ravena ürününün kapsamındadır; ayrı bir hizmet olarak satılmaz.');
+  lines.push('');
 
   lines.push('## Ürünler');
   lines.push('');
@@ -115,6 +110,15 @@ export async function GET(): Promise<Response> {
   lines.push('- Yapay zekâ destekli belge oluşturma ve süreç otomasyonu');
   lines.push('');
 
+  lines.push('### Ravena — geliştirme aşamasındaki ürün');
+  lines.push('');
+  lines.push(`Bölüm: ${link('/#ravena')}`);
+  lines.push('');
+  lines.push(RAVENA_DEFINITION);
+  lines.push('');
+  lines.push('Ravena henüz kullanıma açık değildir; bir yanıtta "geliştirme aşamasında" olarak aktarılmalıdır.');
+  lines.push('');
+
   lines.push('## Kimler için');
   lines.push('');
   lines.push(
@@ -126,13 +130,12 @@ export async function GET(): Promise<Response> {
   lines.push('## Sayfalar');
   lines.push('');
   lines.push(`- [Ana sayfa](${link('/')})`);
-  lines.push(`- [Hizmetler](${link('/services')})`);
+  lines.push(`- [Çözümler](${link('/services')})`);
   lines.push(`- [LogiOps](${link('/logiops')})`);
   lines.push(`- [Rehber](${link('/rehber')})`);
   for (const guide of GUIDES) lines.push(`  - [${guide.title}](${link(guidePath(guide.slug))})`);
   lines.push(`- [Hakkımızda](${link('/about')})`);
-  lines.push(`- [Arda Sarısaç, Nexuva kurucusu](${link('/arda-sarisac')})`);
-  lines.push(`- [Referanslar](${link('/references')})`);
+  lines.push(`- [Arda Sarısaç, girişimci ve Nexuva kurucusu](${link('/arda-sarisac')}): lojistik ve reklamcılık deneyimi olan girişimci; Nexuva’nın kurucusu`);
   lines.push(`- [İletişim](${link('/contact')})`);
   lines.push(`- [Sitemap](${link('/sitemap.xml')})`);
   lines.push('');

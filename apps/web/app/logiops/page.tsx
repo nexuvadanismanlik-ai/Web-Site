@@ -21,6 +21,7 @@ import { LogiOpsSchema } from '../../components/logiops/schema';
 import { LogiOpsAccess, LogiOpsAccessInline } from '../../components/logiops/access';
 import { LOGIOPS_SIGNUP_URL, siteLinks } from '../../lib/links';
 import { GUIDES, guidePath } from '../../lib/guides';
+import { References } from '../../components/sections/references';
 
 /**
  * LogiOps — the product page.
@@ -449,6 +450,15 @@ export default async function LogiOpsPage() {
       <LogiOpsAccess links={links} />
 
       {/* ── 21 / 43 · Close ────────────────────────────────────────────── */}
+      <References
+        meta={{
+          badge: { tr: 'Referanslar', en: 'References' },
+          title: { tr: 'Lojistik sektöründen firmalar', en: 'Companies from the logistics sector' },
+          subtitle: { tr: '', en: '' },
+        }}
+        references={content.references.filter((r) => /scorpius|uğur 79/i.test(r.name))}
+      />
+
       <section className="section" aria-labelledby="rehber-baslik">
         <div className="container-x">
           <Reveal>

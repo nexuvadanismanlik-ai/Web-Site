@@ -57,7 +57,7 @@ test('the confirmed details and definition are put in their place', () => {
   assert.equal(out.about.highlights[0]?.title.tr, 'Kendi ürünlerimiz');
   assert.ok(out.about.highlights.some((h) => h.title.tr === '2022’den beri'));
   assert.deepEqual(out.services, []);
-  assert.deepEqual(out.references.map((r) => r.name), ['Scorpius Global Lojistik']);
+  assert.deepEqual(out.references.map((r) => r.name), ['Arvens', 'Scorpius Global Lojistik']);
   assert.equal(out.process.length, 4);
   assert.match(out.about.paragraphs[0]?.tr ?? '', /kendi teknoloji ürünlerini geliştiren/);
   assert.equal(out.referencesMeta.title.tr, 'Birlikte çalıştığımız markalar');

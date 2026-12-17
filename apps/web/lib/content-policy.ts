@@ -47,8 +47,6 @@ const L = (tr: string) => ({ tr, en: tr });
  * references and testimonials are withheld until each one is confirmed as real
  * and cleared for publication.
  */
-const CONFIRMED_REFERENCES = new Set(['scorpius global lojistik']);
-
 const FOUR_STEPS: ProcessStep[] = [
   { id: 'step-discover', icon: 'search', title: L('Keşif ve ihtiyaç analizi'), description: L('İşin gerçek ihtiyacını ve mevcut süreci birlikte netleştiririz.') },
   { id: 'step-design', icon: 'compass', title: L('Çözüm ve strateji tasarımı'), description: L('Kapsamı, mimariyi ve yol haritasını belirleriz.') },
@@ -70,9 +68,8 @@ export function applyContentPolicy(content: SiteContent): SiteContent {
     ...content,
     services: [],
     servicesMeta: { badge: L('Çözümler'), title: L('İşletmenize özel çözümler'), subtitle: L('') },
-    // Only references the owner has confirmed (17.12.2026: Scorpius Global
-    // Lojistik). Others stay withheld until each one is confirmed.
-    references: (content.references ?? []).filter((r) => CONFIRMED_REFERENCES.has(r.name.trim().toLowerCase())),
+    // The firms the owner has worked with (confirmed 17.12.2026), as the panel lists them.
+    references: content.references ?? [],
     testimonials: [],
     process: FOUR_STEPS,
     processMeta: { badge: L('Çalışma yöntemimiz'), title: L('Fikirden ürüne dört adım.'), subtitle: L('') },
